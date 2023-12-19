@@ -9,16 +9,19 @@ class Bot_Position:
     previous_back_distance = 0
     
     def __init__(self, angle):
-        theta = angle
         pass
     
     def find_position(self, front_distance, back_distance, theta):
+        self.theta = theta
         front_distace_moved = self.previous_front_distance - front_distance
         back_distance_moved = back_distance - self.previous_back_distance
-        if(front_distace_moved == 0 or back_distance_moved == 0):
-            delta_distance = front_distace_moved + back_distance_moved
-        elif(front_distace_moved >= 2 or back_distance_moved >= 2):
-            delta_distance = (front_distace_moved+back_distance_moved)/2    #average of distance moved
+        #if there is displacement
+        if(front_distace_moved**2 >= 4 or back_distance_moved**2 >= 4):
+            if(front_distace_moved == 0 or back_distance_moved == 0):
+                delta_distance = front_distace_moved + back_distance_moved
+            else:
+                delta_distance = (front_distace_moved+back_distance_moved)/2    #average of distance moved
+        #if there is no actual displacement
         else:
             return (self.x,self.y)
         delta_x = delta_distance*math.cos(theta)
