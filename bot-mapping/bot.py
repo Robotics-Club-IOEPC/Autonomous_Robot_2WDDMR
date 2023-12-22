@@ -1,6 +1,7 @@
 import pygame
 import math
 from constants import *
+from functions import draw_grid
 
 
 class Bot:
@@ -27,13 +28,8 @@ class Bot:
         bot_center_y = self.y * CELL_SIZE + CELL_SIZE // 2  # Y-coordinate of bot center
         # Loop to animate the laser rotation
         for angle in range(0, 360, 10):  # Increment angle by 10 degrees per frame
-            self.screen.fill(BLACK)  # Clear the screen
-
             # Draw grid lines
-            for x in range(0, WIDTH, CELL_SIZE):
-                pygame.draw.line(self.screen, RED, (x, 0), (x, HEIGHT))
-            for y in range(0, HEIGHT, CELL_SIZE):
-                pygame.draw.line(self.screen, RED, (0, y), (WIDTH, y))
+            draw_grid(self.screen)
             # Draw the bot on the screen
             rotated_image = pygame.transform.rotate(self.bot_image, self.angle)
             self.screen.blit(
@@ -42,7 +38,7 @@ class Bot:
             end_x = bot_center_x + math.cos(math.radians(angle)) * WIDTH
             end_y = bot_center_y + math.sin(math.radians(angle)) * HEIGHT
 
-            pygame.draw.line(self.screen, (255, 255, 255), (bot_center_x, bot_center_y),
+            pygame.draw.line(self.screen, GREEN, (bot_center_x, bot_center_y),
                              (end_x, end_y), 1)
 
             pygame.display.flip()  # Update the display for each frame
