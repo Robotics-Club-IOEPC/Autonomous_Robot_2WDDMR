@@ -1,12 +1,11 @@
 import pygame
 import pygame.gfxdraw
-import threading as thread
+
 
 class mapping:
     screen_width = 720
     screen_height = 450
     screen = pygame.display.set_mode((screen_width,screen_height))
-    mutex = thread.Event()
     
     def __init__(self, width, height):
         self.screen_width = width

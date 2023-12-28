@@ -41,8 +41,8 @@ class Bot_Position:
             delta_y = delta_distance*math.sin(math.radians(theta))
             # print(delta_x)
             
-            self.x += int(delta_x)  #converting to int cause using pixel
-            self.y += int(delta_y)
+            self.x += round(delta_x)  #converting to int cause using pixel
+            self.y += round(delta_y)
             self.previous_front_distance = front_distance
             self.previous_back_distance = back_distance
             return (self.x,self.y)
