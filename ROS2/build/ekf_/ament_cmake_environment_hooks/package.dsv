@@ -1,0 +1,4 @@
+source;share/ekf_/local_setup.bash
+source;share/ekf_/local_setup.dsv
+source;share/ekf_/local_setup.sh
+source;share/ekf_/local_setup.zsh

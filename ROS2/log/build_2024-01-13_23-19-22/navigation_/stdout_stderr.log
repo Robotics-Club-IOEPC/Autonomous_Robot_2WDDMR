@@ -1,0 +1,29 @@
+-- Found ament_cmake: 1.3.6 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found ament_lint_auto: 0.12.9 (/opt/ros/humble/share/ament_lint_auto/cmake)
+-- Added test 'flake8' to check Python code syntax and style conventions
+-- Added test 'lint_cmake' to check CMake code style
+-- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+-- Added test 'xmllint' to check XML markup files
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/navigation_
+-- Install configuration: ""
+-- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/launch
+-- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/launch/mapping.launch.py
+-- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/config
+-- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/config/turtlebot3_lds_2d.lua
+-- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/ament_index/resource_index/package_run_dependencies/navigation_
+-- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/ament_index/resource_index/parent_prefix_path/navigation_
+-- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/environment/ament_prefix_path.sh
+-- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/environment/path.sh
+-- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/environment/path.dsv
+-- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/local_setup.bash
+-- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/local_setup.sh
+-- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/local_setup.zsh
+-- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/local_setup.dsv
+-- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/package.dsv
+-- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/ament_index/resource_index/packages/navigation_
+-- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/cmake/navigation_Config.cmake
+-- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/cmake/navigation_Config-version.cmake
+-- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/package.xml

@@ -1,0 +1,33 @@
+[0.531s] Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/navigation_': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/navigation_ -- -j8 -l8
+[0.727s] -- Found ament_cmake: 1.3.6 (/opt/ros/humble/share/ament_cmake/cmake)
+[1.785s] -- Found ament_lint_auto: 0.12.9 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[2.294s] -- Added test 'flake8' to check Python code syntax and style conventions
+[2.299s] -- Added test 'lint_cmake' to check CMake code style
+[2.302s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[2.305s] -- Added test 'xmllint' to check XML markup files
+[2.307s] -- Configuring done
+[2.321s] -- Generating done
+[2.323s] -- Build files have been written to: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/navigation_
+[2.428s] Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/navigation_' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/navigation_ -- -j8 -l8
+[2.585s] Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/navigation_': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/navigation_
+[2.636s] -- Install configuration: ""
+[2.637s] -- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/launch
+[2.638s] -- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/launch/mapping.launch.py
+[2.639s] -- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/config
+[2.639s] -- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/config/turtlebot3_lds_2d.lua
+[2.639s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/ament_index/resource_index/package_run_dependencies/navigation_
+[2.640s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/ament_index/resource_index/parent_prefix_path/navigation_
+[2.640s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/environment/ament_prefix_path.sh
+[2.641s] -- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/environment/ament_prefix_path.dsv
+[2.646s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/environment/path.sh
+[2.648s] -- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/environment/path.dsv
+[2.650s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/local_setup.bash
+[2.651s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/local_setup.sh
+[2.652s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/local_setup.zsh
+[2.652s] -- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/local_setup.dsv
+[2.653s] -- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/package.dsv
+[2.653s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/ament_index/resource_index/packages/navigation_
+[2.653s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/cmake/navigation_Config.cmake
+[2.653s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/cmake/navigation_Config-version.cmake
+[2.653s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_/share/navigation_/package.xml
+[2.666s] Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/navigation_' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/navigation_
