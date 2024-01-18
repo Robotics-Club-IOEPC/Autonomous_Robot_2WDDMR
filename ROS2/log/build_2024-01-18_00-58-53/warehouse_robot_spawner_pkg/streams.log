@@ -1,0 +1,21 @@
+[1.077s] Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/src/warehouse_robot_spawner_pkg': PYTHONPATH=/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/warehouse_robot_spawner_pkg/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/warehouse_robot_spawner_pkg/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/warehouse_robot_spawner_pkg build --build-base /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/warehouse_robot_spawner_pkg/build install --record /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/warehouse_robot_spawner_pkg/install.log --single-version-externally-managed
+[1.379s] running egg_info
+[1.379s] writing ../../build/warehouse_robot_spawner_pkg/warehouse_robot_spawner_pkg.egg-info/PKG-INFO
+[1.379s] writing dependency_links to ../../build/warehouse_robot_spawner_pkg/warehouse_robot_spawner_pkg.egg-info/dependency_links.txt
+[1.380s] writing entry points to ../../build/warehouse_robot_spawner_pkg/warehouse_robot_spawner_pkg.egg-info/entry_points.txt
+[1.380s] writing requirements to ../../build/warehouse_robot_spawner_pkg/warehouse_robot_spawner_pkg.egg-info/requires.txt
+[1.380s] writing top-level names to ../../build/warehouse_robot_spawner_pkg/warehouse_robot_spawner_pkg.egg-info/top_level.txt
+[1.382s] reading manifest file '../../build/warehouse_robot_spawner_pkg/warehouse_robot_spawner_pkg.egg-info/SOURCES.txt'
+[1.383s] writing manifest file '../../build/warehouse_robot_spawner_pkg/warehouse_robot_spawner_pkg.egg-info/SOURCES.txt'
+[1.383s] running build
+[1.383s] running build_py
+[1.384s] running install
+[1.384s] running install_lib
+[1.385s] running install_data
+[1.386s] running install_egg_info
+[1.388s] removing '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/warehouse_robot_spawner_pkg/lib/python3.10/site-packages/warehouse_robot_spawner_pkg-0.0.0-py3.10.egg-info' (and everything under it)
+[1.388s] Copying ../../build/warehouse_robot_spawner_pkg/warehouse_robot_spawner_pkg.egg-info to /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/warehouse_robot_spawner_pkg/lib/python3.10/site-packages/warehouse_robot_spawner_pkg-0.0.0-py3.10.egg-info
+[1.389s] running install_scripts
+[1.408s] Installing spawn_demo script to /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/warehouse_robot_spawner_pkg/lib/warehouse_robot_spawner_pkg
+[1.409s] writing list of installed files to '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/warehouse_robot_spawner_pkg/install.log'
+[1.434s] Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/src/warehouse_robot_spawner_pkg' returned '0': PYTHONPATH=/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/warehouse_robot_spawner_pkg/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/warehouse_robot_spawner_pkg/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/warehouse_robot_spawner_pkg build --build-base /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/warehouse_robot_spawner_pkg/build install --record /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/warehouse_robot_spawner_pkg/install.log --single-version-externally-managed

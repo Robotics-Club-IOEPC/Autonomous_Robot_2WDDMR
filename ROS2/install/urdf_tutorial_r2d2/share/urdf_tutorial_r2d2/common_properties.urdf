@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+
+<robot name="xacro_properties" 
+  xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <gazebo refrences="base_link">
+    <material>Gazebo/light_black</material>
+  </gazebo>
+  <gazebo refrences="wheel_left_link">
+    <material>Gazebo/dark</material>
+  </gazebo>
+</robot>
