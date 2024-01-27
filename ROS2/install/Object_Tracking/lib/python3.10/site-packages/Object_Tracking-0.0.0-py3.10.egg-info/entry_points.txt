@@ -1,0 +1,3 @@
+[console_scripts]
+track_object = Object_Tracking.detect_object:main
+
