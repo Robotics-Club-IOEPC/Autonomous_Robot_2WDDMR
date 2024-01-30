@@ -1,0 +1,49 @@
+detect_ball:
+  ros__parameters:
+    # tuning_mode: false # Could set this here but leave it off so it can be easily set by the launch script
+    x_min: 0
+    x_max: 100
+    y_min: 15
+    y_max: 100
+    sz_min: 0
+    sz_max: 100
+    h_min_0: 0
+    h_max_0: 180
+    s_min_0: 20
+    s_max_0: 255
+    v_min_0: 5
+    v_max_0: 255
+    h_min_1: 0
+    h_max_1: 180
+    s_min_1: 20
+    s_max_1: 255
+    v_min_1: 5
+    v_max_1: 255
+    h_min_2: 0
+    h_max_2: 180
+    s_min_2: 20
+    s_max_2: 255
+    v_min_2: 5
+    v_max_2: 255
+    h_min_3: 0
+    h_max_3: 180
+    s_min_3: 20
+    s_max_3: 255
+    v_min_3: 5
+    v_max_3: 255
+    
+
+detect_ball_3d:
+  ros__parameters:
+    h_fov: 1.089
+    ball_radius: 0.033
+    camera_frame: "camera_link_optical"
+
+follow_ball:
+  ros__parameters:
+    rcv_timeout_secs: 1.0
+    angular_chase_multiplier: 0.7
+    forward_chase_speed: 0.1
+    search_angular_speed: 0.5
+    max_size_thresh: 0.1
+    filter_value: 0.9

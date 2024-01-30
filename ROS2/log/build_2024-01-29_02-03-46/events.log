@@ -1,0 +1,145 @@
+[0.000000] (-) TimerEvent: {}
+[0.002945] (-) JobUnselected: {'identifier': 'ekf_'}
+[0.003359] (-) JobUnselected: {'identifier': 'navigation_'}
+[0.003561] (-) JobUnselected: {'identifier': 'simulation_'}
+[0.003733] (Object_Tracking) JobQueued: {'identifier': 'Object_Tracking', 'dependencies': OrderedDict()}
+[0.003785] (Object_Tracking) JobStarted: {'identifier': 'Object_Tracking'}
+[0.096670] (-) TimerEvent: {}
+[0.199660] (-) TimerEvent: {}
+[0.301806] (-) TimerEvent: {}
+[0.402537] (-) TimerEvent: {}
+[0.505161] (-) TimerEvent: {}
+[0.608590] (-) TimerEvent: {}
+[0.709631] (-) TimerEvent: {}
+[0.812595] (-) TimerEvent: {}
+[0.913715] (-) TimerEvent: {}
+[1.015161] (-) TimerEvent: {}
+[1.117095] (-) TimerEvent: {}
+[1.217931] (-) TimerEvent: {}
+[1.319301] (-) TimerEvent: {}
+[1.420824] (-) TimerEvent: {}
+[1.523023] (-) TimerEvent: {}
+[1.624501] (-) TimerEvent: {}
+[1.726033] (-) TimerEvent: {}
+[1.828201] (-) TimerEvent: {}
+[1.929965] (-) TimerEvent: {}
+[2.030522] (-) TimerEvent: {}
+[2.131556] (-) TimerEvent: {}
+[2.233272] (-) TimerEvent: {}
+[2.334947] (-) TimerEvent: {}
+[2.436034] (-) TimerEvent: {}
+[2.537780] (-) TimerEvent: {}
+[2.639908] (-) TimerEvent: {}
+[2.741883] (-) TimerEvent: {}
+[2.843866] (-) TimerEvent: {}
+[2.946002] (-) TimerEvent: {}
+[3.048238] (-) TimerEvent: {}
+[3.150379] (-) TimerEvent: {}
+[3.252935] (-) TimerEvent: {}
+[3.354328] (-) TimerEvent: {}
+[3.455678] (-) TimerEvent: {}
+[3.557920] (-) TimerEvent: {}
+[3.660130] (-) TimerEvent: {}
+[3.760869] (-) TimerEvent: {}
+[3.861747] (-) TimerEvent: {}
+[3.968069] (-) TimerEvent: {}
+[4.071855] (-) TimerEvent: {}
+[4.173283] (-) TimerEvent: {}
+[4.279897] (-) TimerEvent: {}
+[4.381711] (-) TimerEvent: {}
+[4.483005] (-) TimerEvent: {}
+[4.583498] (-) TimerEvent: {}
+[4.683981] (-) TimerEvent: {}
+[4.785639] (-) TimerEvent: {}
+[4.887561] (-) TimerEvent: {}
+[4.988868] (-) TimerEvent: {}
+[5.090543] (-) TimerEvent: {}
+[5.192453] (-) TimerEvent: {}
+[5.293043] (-) TimerEvent: {}
+[5.393865] (-) TimerEvent: {}
+[5.495474] (-) TimerEvent: {}
+[5.596217] (-) TimerEvent: {}
+[5.697409] (-) TimerEvent: {}
+[5.798229] (-) TimerEvent: {}
+[5.899015] (-) TimerEvent: {}
+[6.000047] (-) TimerEvent: {}
+[6.101868] (-) TimerEvent: {}
+[6.203841] (-) TimerEvent: {}
+[6.305140] (-) TimerEvent: {}
+[6.406769] (-) TimerEvent: {}
+[6.508477] (-) TimerEvent: {}
+[6.610291] (-) TimerEvent: {}
+[6.712531] (-) TimerEvent: {}
+[6.814125] (-) TimerEvent: {}
+[6.915946] (-) TimerEvent: {}
+[7.017792] (-) TimerEvent: {}
+[7.118897] (-) TimerEvent: {}
+[7.220698] (-) TimerEvent: {}
+[7.322909] (-) TimerEvent: {}
+[7.425171] (-) TimerEvent: {}
+[7.528034] (-) TimerEvent: {}
+[7.534989] (Object_Tracking) Command: {'cmd': ['/usr/bin/python3', 'setup.py', 'egg_info', '--egg-base', '../../build/Object_Tracking', 'build', '--build-base', '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/build', 'install', '--record', '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/install.log', '--single-version-externally-managed'], 'cwd': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/src/Object_Tracking', 'env': {'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'pawan', 'LC_TIME': 'bho_NP', 'XDG_SESSION_TYPE': 'wayland', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:', 'HOME': '/home/pawan', 'OLDPWD': '/home/pawan', 'DESKTOP_SESSION': 'ubuntu', 'GAZEBO_MASTER_URI': 'http://localhost:11345', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'LC_MONETARY': 'bho_NP', 'NIX_PROFILES': '/nix/var/nix/profiles/default /home/pawan/.nix-profile', 'MANAGERPID': '1428', 'SYSTEMD_EXEC_PID': '1834', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'TERMINATOR_DBUS_NAME': 'net.tenshu.Terminator25ef4b219e3b005583550f2b0f9f990c3', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '5119', 'IM_CONFIG_PHASE': '1', 'WAYLAND_DISPLAY': 'wayland-0', 'COLCON_PREFIX_PATH': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install', 'ROS_DISTRO': 'humble', 'LOGNAME': 'pawan', 'JOURNAL_STREAM': '8:30647', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'pawan', 'TERM': 'xterm-256color', 'GAZEBO_MODEL_PATH': '/usr/share/gazebo-11/models::/opt/ros/humble/share/turtlebot3_gazebo/models', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'ROS_LOCALHOST_ONLY': '0', 'OGRE_RESOURCE_PATH': '/usr/lib/x86_64-linux-gnu/OGRE-1.9.0', 'PATH': '/opt/ros/humble/bin:/home/pawan/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/home/pawan/.local/bin:/home/pawan/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'SESSION_MANAGER': 'local/pawan-HP-Laptop-14-ck2xxx:@/tmp/.ICE-unix/1625,unix/pawan-HP-Laptop-14-ck2xxx:/tmp/.ICE-unix/1625', 'INVOCATION_ID': '0faa9df0b8214074b553eb52c0d6b714', 'XDG_MENU_PREFIX': 'gnome-', 'LC_ADDRESS': 'bho_NP', 'GNOME_SETUP_DISPLAY': ':1', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'TERMINATOR_DBUS_PATH': '/net/tenshu/Terminator2', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'IBUS_DISABLE_SNOOPER': '1', 'LC_TELEPHONE': 'bho_NP', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/.mutter-Xwaylandauth.TIEFI2', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:', 'SSH_AGENT_LAUNCHER': 'gnome-keyring', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'AMENT_PREFIX_PATH': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/warehouse_robot_spawner_pkg:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/urdf_tutorial_r2d2:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/simulation_:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/ekf_:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking:/opt/ros/humble', 'SHELL': '/bin/bash', 'LC_NAME': 'bho_NP', 'TERMINATOR_UUID': 'urn:uuid:7bb35ab6-8cb0-456b-a5ca-0691348e3805', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'NIX_SSL_CERT_FILE': '/etc/ssl/certs/ca-certificates.crt', 'LC_MEASUREMENT': 'bho_NP', 'GAZEBO_RESOURCE_PATH': '/usr/share/gazebo-11:', 'LC_IDENTIFICATION': 'bho_NP', 'GAZEBO_MODEL_DATABASE_URI': 'http://models.gazebosim.org', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking', 'TURTLEBOT3_MODEL': 'waffle', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'GAZEBO_PLUGIN_PATH': '/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/home/pawan/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop:/home/pawan/.nix-profile/share:/nix/var/nix/profiles/default/share:/home/pawan/.nix-profile/share:/nix/var/nix/profiles/default/share', 'PYTHONPATH': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/python3.10/site-packages:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/warehouse_robot_spawner_pkg/lib/python3.10/site-packages:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/urdf_tutorial_r2d2/lib/python3.10/site-packages:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages', 'LC_NUMERIC': 'bho_NP', 'LC_PAPER': 'bho_NP', 'COLCON': '1', 'VTE_VERSION': '6800', 'CMAKE_PREFIX_PATH': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/simulation_:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/navigation_:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/ekf_'}, 'shell': False}
+[7.628470] (-) TimerEvent: {}
+[7.730304] (-) TimerEvent: {}
+[7.831831] (-) TimerEvent: {}
+[7.933396] (-) TimerEvent: {}
+[8.035433] (-) TimerEvent: {}
+[8.136459] (-) TimerEvent: {}
+[8.237916] (-) TimerEvent: {}
+[8.338789] (-) TimerEvent: {}
+[8.439928] (-) TimerEvent: {}
+[8.541853] (-) TimerEvent: {}
+[8.642993] (-) TimerEvent: {}
+[8.743936] (-) TimerEvent: {}
+[8.846070] (-) TimerEvent: {}
+[8.947382] (-) TimerEvent: {}
+[9.049236] (-) TimerEvent: {}
+[9.150790] (-) TimerEvent: {}
+[9.252400] (-) TimerEvent: {}
+[9.354466] (-) TimerEvent: {}
+[9.458108] (-) TimerEvent: {}
+[9.560292] (-) TimerEvent: {}
+[9.661285] (-) TimerEvent: {}
+[9.762792] (-) TimerEvent: {}
+[9.864426] (-) TimerEvent: {}
+[9.965528] (-) TimerEvent: {}
+[10.066647] (-) TimerEvent: {}
+[10.168794] (-) TimerEvent: {}
+[10.259083] (Object_Tracking) StdoutLine: {'line': b'running egg_info\n'}
+[10.264765] (Object_Tracking) StdoutLine: {'line': b'writing ../../build/Object_Tracking/Object_Tracking.egg-info/PKG-INFO\n'}
+[10.269015] (-) TimerEvent: {}
+[10.270469] (Object_Tracking) StdoutLine: {'line': b'writing dependency_links to ../../build/Object_Tracking/Object_Tracking.egg-info/dependency_links.txt\n'}
+[10.272093] (Object_Tracking) StdoutLine: {'line': b'writing entry points to ../../build/Object_Tracking/Object_Tracking.egg-info/entry_points.txt\n'}
+[10.274006] (Object_Tracking) StdoutLine: {'line': b'writing requirements to ../../build/Object_Tracking/Object_Tracking.egg-info/requires.txt\n'}
+[10.275755] (Object_Tracking) StdoutLine: {'line': b'writing top-level names to ../../build/Object_Tracking/Object_Tracking.egg-info/top_level.txt\n'}
+[10.283977] (Object_Tracking) StdoutLine: {'line': b"reading manifest file '../../build/Object_Tracking/Object_Tracking.egg-info/SOURCES.txt'\n"}
+[10.284311] (Object_Tracking) StdoutLine: {'line': b"adding license file 'LICENSE'\n"}
+[10.288909] (Object_Tracking) StdoutLine: {'line': b"writing manifest file '../../build/Object_Tracking/Object_Tracking.egg-info/SOURCES.txt'\n"}
+[10.291102] (Object_Tracking) StdoutLine: {'line': b'running build\n'}
+[10.291942] (Object_Tracking) StdoutLine: {'line': b'running build_py\n'}
+[10.292711] (Object_Tracking) StdoutLine: {'line': b'copying Object_Tracking/Image_Processing.py -> /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/build/lib/Object_Tracking\n'}
+[10.293931] (Object_Tracking) StdoutLine: {'line': b'running install\n'}
+[10.296410] (Object_Tracking) StdoutLine: {'line': b'running install_lib\n'}
+[10.306256] (Object_Tracking) StdoutLine: {'line': b'copying /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/build/lib/Object_Tracking/Image_Processing.py -> /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/python3.10/site-packages/Object_Tracking\n'}
+[10.307531] (Object_Tracking) StdoutLine: {'line': b'byte-compiling /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/python3.10/site-packages/Object_Tracking/Image_Processing.py to Image_Processing.cpython-310.pyc\n'}
+[10.316866] (Object_Tracking) StdoutLine: {'line': b'running install_data\n'}
+[10.321813] (Object_Tracking) StdoutLine: {'line': b'running install_egg_info\n'}
+[10.336141] (Object_Tracking) StdoutLine: {'line': b"removing '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/python3.10/site-packages/Object_Tracking-0.0.0-py3.10.egg-info' (and everything under it)\n"}
+[10.338763] (Object_Tracking) StdoutLine: {'line': b'Copying ../../build/Object_Tracking/Object_Tracking.egg-info to /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/python3.10/site-packages/Object_Tracking-0.0.0-py3.10.egg-info\n'}
+[10.340898] (Object_Tracking) StdoutLine: {'line': b'running install_scripts\n'}
+[10.369502] (-) TimerEvent: {}
+[10.466924] (Object_Tracking) StdoutLine: {'line': b'Installing track_object script to /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/Object_Tracking\n'}
+[10.468128] (Object_Tracking) StdoutLine: {'line': b'Installing track_object_3d script to /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/Object_Tracking\n'}
+[10.469987] (-) TimerEvent: {}
+[10.471947] (Object_Tracking) StdoutLine: {'line': b"writing list of installed files to '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/install.log'\n"}
+[10.570185] (-) TimerEvent: {}
+[10.671118] (-) TimerEvent: {}
+[10.694407] (Object_Tracking) CommandEnded: {'returncode': 0}
+[10.771555] (-) TimerEvent: {}
+[10.876798] (-) TimerEvent: {}
+[10.977719] (-) TimerEvent: {}
+[11.083071] (-) TimerEvent: {}
+[11.185695] (-) TimerEvent: {}
+[11.285513] (Object_Tracking) JobEnded: {'identifier': 'Object_Tracking', 'rc': 0}
+[11.292605] (-) TimerEvent: {}
+[11.292986] (-) EventReactorShutdown: {}

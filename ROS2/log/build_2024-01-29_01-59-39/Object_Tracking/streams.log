@@ -1,0 +1,26 @@
+[7.185s] Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/src/Object_Tracking': PYTHONPATH=/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/Object_Tracking build --build-base /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/build install --record /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/install.log --single-version-externally-managed
+[9.821s] running egg_info
+[9.831s] writing ../../build/Object_Tracking/Object_Tracking.egg-info/PKG-INFO
+[9.834s] writing dependency_links to ../../build/Object_Tracking/Object_Tracking.egg-info/dependency_links.txt
+[9.837s] writing entry points to ../../build/Object_Tracking/Object_Tracking.egg-info/entry_points.txt
+[9.840s] writing requirements to ../../build/Object_Tracking/Object_Tracking.egg-info/requires.txt
+[9.842s] writing top-level names to ../../build/Object_Tracking/Object_Tracking.egg-info/top_level.txt
+[9.855s] reading manifest file '../../build/Object_Tracking/Object_Tracking.egg-info/SOURCES.txt'
+[9.855s] adding license file 'LICENSE'
+[9.859s] writing manifest file '../../build/Object_Tracking/Object_Tracking.egg-info/SOURCES.txt'
+[9.861s] running build
+[9.863s] running build_py
+[9.864s] copying Object_Tracking/Image_Processing.py -> /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/build/lib/Object_Tracking
+[9.865s] running install
+[9.868s] running install_lib
+[9.876s] copying /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/build/lib/Object_Tracking/Image_Processing.py -> /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/python3.10/site-packages/Object_Tracking
+[9.878s] byte-compiling /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/python3.10/site-packages/Object_Tracking/Image_Processing.py to Image_Processing.cpython-310.pyc
+[9.887s] running install_data
+[9.893s] running install_egg_info
+[9.908s] removing '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/python3.10/site-packages/Object_Tracking-0.0.0-py3.10.egg-info' (and everything under it)
+[9.912s] Copying ../../build/Object_Tracking/Object_Tracking.egg-info to /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/python3.10/site-packages/Object_Tracking-0.0.0-py3.10.egg-info
+[9.915s] running install_scripts
+[10.081s] Installing track_object script to /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/Object_Tracking
+[10.082s] Installing track_object_3d script to /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/Object_Tracking
+[10.083s] writing list of installed files to '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/install.log'
+[10.309s] Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/src/Object_Tracking' returned '0': PYTHONPATH=/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/Object_Tracking/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/Object_Tracking build --build-base /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/build install --record /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/build/Object_Tracking/install.log --single-version-externally-managed

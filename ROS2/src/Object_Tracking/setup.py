@@ -21,6 +21,7 @@ setup(
     entry_points={
         'console_scripts': [
             'track_object = Object_Tracking.detect_object:main',
+            'track_object_3d = Object_Tracking.detect_object_3d:main',
         ],
     },
 )
