@@ -13,6 +13,7 @@ Object_Tracking/Image_Processing.py
 Object_Tracking/__init__.py
 Object_Tracking/detect_object.py
 Object_Tracking/detect_object_3d.py
+Object_Tracking/follow_object.py
 resource/Object_Tracking
 test/test_copyright.py
 test/test_flake8.py

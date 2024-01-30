@@ -27,6 +27,7 @@ def find_object(image,tuning_params,objects):
         thresh_min = (tuning_params[f"h_min_{i}"], tuning_params[f"s_min_{i}"], tuning_params[f"v_min_{i}"])
         thresh_max = (tuning_params[f"h_max_{i}"], tuning_params[f"s_max_{i}"], tuning_params[f"v_max_{i}"])
         keypoints_normalized[i],image,tuining_image[i] = object_detection(working_image,image,tuning_params,thresh_min,thresh_max,search_window_px)
+        # object_detection(working_image,image,tuning_params,thresh_min,thresh_max,search_window_px)
     
     return keypoints_normalized,image,tuining_image
     
@@ -38,9 +39,9 @@ def normalise_keypoint(cv_image, kp):
     center_x    = 0.5*cols
     center_y    = 0.5*rows
     # print(center_x)
-    x = (kp.pt[0] - center_x)/(center_x)
-    y = (kp.pt[1] - center_y)/(center_y)
-    return cv.KeyPoint(x, y, kp.size/cv_image.shape[1])
+    x = (kp[0] - center_x)/(center_x)
+    y = (kp[1] - center_y)/(center_y)
+    return cv.KeyPoint(x, y, kp[2]/cv_image.shape[1])
 
     
 def convert_rect_perc_to_pixels(rect_perc, image):
@@ -131,40 +132,52 @@ def object_detection(working_image,image,tuning_params,thresh_min, thresh_max,se
     
     tuning_image_1 = cv.bitwise_and(image,image,mask = working_image_1)
     #removing noise 
-    kernel = np.ones((3,3),np.uint8)
-    working_image_1 = cv.morphologyEx(working_image_1, cv.MORPH_OPEN, kernel, iterations=1)
+    
     # Invert the image to suit the blob detector
     working_image_1 = 255-working_image_1
     #Morphology EX
+    kernel = np.ones((3,3),np.uint8)
+    working_image_1 = cv.morphologyEx(working_image_1, cv.MORPH_OPEN, kernel, iterations=1)
     # working_image = cv.morphologyEx(working_image, cv.MORPH_OPEN, kernel)
+    kernel = np.ones((4,4),np.uint8)
     working_image_1 = cv.morphologyEx(working_image_1, cv.MORPH_CLOSE, kernel)
+    cv.imshow('working_image',working_image_1)
     # Set up the SimpleBlobdetector with default parameters.
-    params = cv.SimpleBlobDetector_Params()
-    params.filterByCircularity = True
-    params.minCircularity = 0
-    params.maxCircularity = 1
+    # params = cv.SimpleBlobDetector_Params()
+    # params.filterByCircularity = True
+    # params.minCircularity = 0
+    # params.maxCircularity = 1
     
-    # Change thresholds
-    params.minThreshold = 0
-    params.maxThreshold = 1000
+    # # Change thresholds
+    # params.minThreshold = 0
+    # params.maxThreshold = 1000
         
-    # Filter by Area.
-    params.filterByArea = True
-    params.minArea = 30
-    params.maxArea = 2000000
+    # # # Filter by Area.
+    # params.filterByArea = True
+    # params.minArea = 30
+    # params.maxArea = 2000000
     # detector = cv.SimpleBlobDetector_create(params)
     
     # detector = cv.SimpleBlobDetector_create(params)
 
     # Run detection!
     # cv.imshow('working_image',working_image)
-    # canny = cv.Canny(working_image,100,150)
-    # contours, hierarchies  = cv.findContours(canny, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE)
-    # # cv.imshow("Canny",canny)
-    # contours_poly = [None]*len(contours)
-    # area = [None]*len(contours)
-    # boundRect = [None]*len(contours)
-    # text = [None]*len(contours)
+    canny = cv.Canny(working_image_1,100,150)
+    contours, hierarchies  = cv.findContours(canny, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE)
+    size_min_px = tuning_params['sz_min']*working_image_1.shape[1]*working_image_1.shape[0]/100.0
+    size_max_px = tuning_params['sz_max']*working_image_1.shape[1]*working_image_1.shape[0]/100.0
+    # cv.imshow("Canny",canny)
+    cnt = []
+    area = [None]*len(contours)
+    for i in range(len(contours)):
+        area[i] = cv.contourArea(contours[i])
+        if area[i] > size_min_px and area[i] < size_max_px:
+            cnt.append(contours[i])
+    keypoints = [None]*len(cnt)
+    for i in range(len(cnt)):    
+        x,y,w,h = cv.boundingRect(cnt[i])
+        cv.rectangle(image,(x,y),(x+w,y+h),(0,255,0),2)
+        keypoints[i] = [(x+w)/2,(y+h)/2,h]
     # for i, c in enumerate(contours):
     #     contours_poly[i] = cv.approxPolyDP(c, 3, True)
     #     boundRect[i] = cv.minAreaRect(contours_poly[i])
@@ -176,83 +189,41 @@ def object_detection(working_image,image,tuning_params,thresh_min, thresh_max,se
     #     print(area[i])
     #     if area[i]>4000:
     #         cv.drawContours(image,[box],0,(0,0,255),2)
-    #         # cv.putText(img,str(area[i]),(int(boundRect[i]),int(box[0][1]/2)),cv.FONT_HERSHEY_SIMPLEX,1,(0,0,255),2)
-    #         # print(contours_poly[i])
-    #     # cv.rectangle(img, (int(boundRect[i][0]), int(boundRect[i][1])),(int(boundRect[i][0]+boundRect[i][2]), int(boundRect[i][1]+boundRect[i][3])), (0,255,0), 2)
+    #         cv.putText(image,str(area[i]),(int(boundRect[i]),int(box[0][1]/2)),cv.FONT_HERSHEY_SIMPLEX,1,(0,0,255),2)
+    #         print(contours_poly[i])
+        # cv.rectangle(image, (int(boundRect[i][0]), int(boundRect[i][1])),(int(boundRect[i][0]+boundRect[i][2]), int(boundRect[i][1]+boundRect[i][3])), (0,255,0), 2)
     #     else:
     #         cv.drawContours(image, [box], 0, (0,255,0), 2)
     #         # cv.putText(img,str(area[i]),(int(box[0][1]/2),int(box[0][1]/2)),cv.FONT_HERSHEY_SIMPLEX,1,(0,255,0),2)
-    # # cv.imshow("Rectangle",image)
-
-    keypoints = detector.detect(working_image_1)
-
-    size_min_px = tuning_params['sz_min']*working_image_1.shape[1]/100.0
-    size_max_px = tuning_params['sz_max']*working_image_1.shape[1]/100.0
-
-    keypoints = [k for k in keypoints if k.size > size_min_px and k.size < size_max_px]
-
-    
-    # Set up main output image
-    line_color=(0,255,0)
-
-    out_image = cv.drawKeypoints(image, keypoints, np.array([]), line_color, cv.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS)
-    out_image = draw_window2(out_image, search_window_px)
-
-    # Set up tuning output image
-    
-    tuning_image_1 = cv.drawKeypoints(tuning_image_1, keypoints, np.array([]), line_color, cv.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS)
-    # tuning_image = draw_window(tuning_image, search_window)
-    # cv2.rectangle(image,(x_min_px,y_min_px),(x_max_px,y_max_px),color,line)
-    tuning_image_1 = draw_window2(tuning_image_1, search_window_px)
-    # cv.imshow('out_image',out_image)
-    # cv.imshow('tuining_image',tuning_image)
-    
-
-    keypoints_normalised = [normalise_keypoint(working_image_1, k) for k in keypoints]
-    # print(keypoints_normalised)
-
-    return keypoints_normalised, out_image, tuning_image_1
-
-
-    
-# if __name__ == '__main__':
-    # video = cv.VideoCapture(3)
-    # if video is None or not video.isOpened():
-    #     print("Cannot open Camera")
-    #     exit(0)
-    # while True:
-    #     ret, frame = video.read()
-    #     if not ret:
-    #         print("Cannot receive frame")
-    #         break
-    #     # frame = cv.cvtColor(frame, cv.COLOR_BGR2RGB)
-    #     cv.imshow('frame', frame)
-    #     # print(frame.shape)
-    #     # search_frame = search_window(200,300,200,400,frame)
-    #     # # print(search_frame.shape)
-    #     # search_frame = frame[240:480,0:640]
-    #     # cv.imshow('search_frame',search_frame)
-    #     # detect_object(frame, upper_frame,color_range)
+    cv.imshow("Rectangle",image)
         
-    #     tuning_params = {
-    #         'x_min': 0,
-    #         'x_max': 1,
-    #         'y_min': 0,
-    #         'y_max': 1,
-    #         'h_min': 96,
-    #         'h_max': 116,
-    #         's_min': 100,
-    #         's_max': 255,
-    #         'v_min': 100,
-    #         'v_max': 255,
-    #         'sz_min': 0,
-    #         'sz_max': 100,
-    #         'blur' : 2
-    #     }
-    #     find_object(frame,tuning_params)
-        
-    #     if cv.waitKey(1) == ord('q'):
-    #         break
-    # video.release()
-    # cv.destroyAllWindows() 
+    # keypoints = detector.detect(working_image_1)
+
+    # size_min_px = tuning_params['sz_min']*working_image_1.shape[1]/100.0
+    # size_max_px = tuning_params['sz_max']*working_image_1.shape[1]/100.0
+
+    # keypoints = [k for k in keypoints if k.size > size_min_px and k.size < size_max_px]
     
+    
+    # # Set up main output image
+    # line_color=(0,255,0)
+
+    # out_image = cv.drawKeypoints(image, keypoints, np.array([]), line_color, cv.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS)
+    # out_image = draw_window2(out_image, search_window_px)
+
+    # # Set up tuning output image
+    
+    # tuning_image_1 = cv.drawKeypoints(tuning_image_1, keypoints, np.array([]), line_color, cv.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS)
+    # # tuning_image = draw_window(tuning_image, search_window)
+    # # cv2.rectangle(image,(x_min_px,y_min_px),(x_max_px,y_max_px),color,line)
+    # tuning_image_1 = draw_window2(tuning_image_1, search_window_px)
+    # # cv.imshow('out_image',out_image)
+    # # cv.imshow('tuining_image',tuning_image)
+    # # print(k for k in keypoints if k.pt[0]>0)
+    
+
+    keypoints_normalised = [normalise_keypoint(working_image_1, keypoints[k]) for k in range(len(keypoints))]
+    
+    # print(keypoints_normalised[0])
+
+    return keypoints_normalised, image, tuning_image_1

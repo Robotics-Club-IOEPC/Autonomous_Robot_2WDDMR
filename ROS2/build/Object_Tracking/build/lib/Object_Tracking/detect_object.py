@@ -110,8 +110,8 @@ class DetectBall(Node):
                     x = kp.pt[0]
                     y = kp.pt[1]
                     s = kp.size
-
-                    self.get_logger().info(f"Pt {i}: ({x},{y},{s})")
+                    if(i == 0):
+                        self.get_logger().info(f"Pt {i}: ({x},{y},{s})")
 
                     if (s > point_out.z):                    
                         point_out.x = x
