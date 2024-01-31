@@ -1,3 +1,0 @@
-warning: install_data: setup script did not provide a directory for 'share/urdf_tutorial_r2d2/models' -- installing right in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS2/install/urdf_tutorial_r2d2'
-
-error: can't copy 'share/urdf_tutorial_r2d2/models': doesn't exist or not a regular file

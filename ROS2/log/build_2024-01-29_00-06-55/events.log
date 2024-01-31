@@ -1,6 +1,0 @@
-[0.000000] (-) TimerEvent: {}
-[0.000123] (-) JobUnselected: {'identifier': 'Object_Tracking'}
-[0.000459] (-) JobUnselected: {'identifier': 'ekf_'}
-[0.000490] (-) JobUnselected: {'identifier': 'navigation_'}
-[0.000511] (-) JobUnselected: {'identifier': 'simulation_'}
-[0.000760] (-) EventReactorShutdown: {}
