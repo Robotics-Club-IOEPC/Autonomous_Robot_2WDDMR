@@ -1,0 +1,22 @@
+[1.170s] Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/arduino_bridge': PYTHONPATH=/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/arduino_bridge build --build-base /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/build install --record /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/install.log --single-version-externally-managed
+[1.624s] running egg_info
+[1.625s] writing ../../build/arduino_bridge/arduino_bridge.egg-info/PKG-INFO
+[1.626s] writing dependency_links to ../../build/arduino_bridge/arduino_bridge.egg-info/dependency_links.txt
+[1.626s] writing entry points to ../../build/arduino_bridge/arduino_bridge.egg-info/entry_points.txt
+[1.627s] writing requirements to ../../build/arduino_bridge/arduino_bridge.egg-info/requires.txt
+[1.627s] writing top-level names to ../../build/arduino_bridge/arduino_bridge.egg-info/top_level.txt
+[1.629s] reading manifest file '../../build/arduino_bridge/arduino_bridge.egg-info/SOURCES.txt'
+[1.630s] adding license file 'LICENSE'
+[1.631s] writing manifest file '../../build/arduino_bridge/arduino_bridge.egg-info/SOURCES.txt'
+[1.631s] running build
+[1.632s] running build_py
+[1.632s] running install
+[1.633s] running install_lib
+[1.636s] running install_data
+[1.636s] running install_egg_info
+[1.638s] removing '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/lib/python3.10/site-packages/arduino_bridge-0.0.0-py3.10.egg-info' (and everything under it)
+[1.639s] Copying ../../build/arduino_bridge/arduino_bridge.egg-info to /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/lib/python3.10/site-packages/arduino_bridge-0.0.0-py3.10.egg-info
+[1.641s] running install_scripts
+[1.670s] Installing arduino_bridge script to /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/lib/arduino_bridge
+[1.671s] writing list of installed files to '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/install.log'
+[1.706s] Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/arduino_bridge' returned '0': PYTHONPATH=/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/arduino_bridge build --build-base /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/build install --record /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/install.log --single-version-externally-managed

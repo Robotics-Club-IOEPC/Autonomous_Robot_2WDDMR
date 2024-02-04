@@ -1,0 +1,304 @@
+[1.349s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[1.349s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=8, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x7f1165a2fd30>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7f1165e91ba0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7f1165e91ba0>>)
+[1.435s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[1.435s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[1.435s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[1.435s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[1.435s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[1.435s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[1.435s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS'
+[1.435s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[1.435s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[1.435s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[1.435s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[1.435s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[1.436s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[1.436s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[1.436s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[1.436s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[1.448s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[1.448s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[1.448s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[1.448s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[1.448s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[1.448s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[1.448s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[1.448s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[1.449s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extensions ['ignore', 'ignore_ament_install']
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extension 'ignore'
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extension 'ignore_ament_install'
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extensions ['colcon_pkg']
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extension 'colcon_pkg'
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extensions ['colcon_meta']
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extension 'colcon_meta'
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extensions ['ros']
+[1.450s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extension 'ros'
+[1.453s] DEBUG:colcon.colcon_core.package_identification:Found ROS schema reference in package manifest in 'src/arduino_bridge'
+[1.453s] WARNING:colcon.colcon_core.package_identification:Failed to parse ROS package manifest in 'src/arduino_bridge': Error(s) in package 'src/arduino_bridge/package.xml':
+Error(s):
+- The manifest of package "arduino_bridge" (with format version 3) must not contain the following tags: run_depend
+- Please replace <run_depend> tags with <exec_depend> tags.
+[1.453s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extensions ['cmake', 'python']
+[1.453s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extension 'cmake'
+[1.453s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extension 'python'
+[1.453s] DEBUG:colcon.colcon_core.package_identification:Python package in 'src/arduino_bridge' passes arguments to the setup() function which requires a different identification extension than 'python'
+[1.453s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extensions ['python_setup_py']
+[1.453s] Level 1:colcon.colcon_core.package_identification:_identify(src/arduino_bridge) by extension 'python_setup_py'
+[1.768s] DEBUG:colcon.colcon_core.package_identification:Package 'src/arduino_bridge' with type 'python' and name 'arduino_bridge'
+[1.768s] Level 1:colcon.colcon_core.package_identification:_identify(src/navigation_) by extensions ['ignore', 'ignore_ament_install']
+[1.768s] Level 1:colcon.colcon_core.package_identification:_identify(src/navigation_) by extension 'ignore'
+[1.768s] Level 1:colcon.colcon_core.package_identification:_identify(src/navigation_) by extension 'ignore_ament_install'
+[1.768s] Level 1:colcon.colcon_core.package_identification:_identify(src/navigation_) by extensions ['colcon_pkg']
+[1.768s] Level 1:colcon.colcon_core.package_identification:_identify(src/navigation_) by extension 'colcon_pkg'
+[1.769s] Level 1:colcon.colcon_core.package_identification:_identify(src/navigation_) by extensions ['colcon_meta']
+[1.769s] Level 1:colcon.colcon_core.package_identification:_identify(src/navigation_) by extension 'colcon_meta'
+[1.769s] Level 1:colcon.colcon_core.package_identification:_identify(src/navigation_) by extensions ['ros']
+[1.769s] Level 1:colcon.colcon_core.package_identification:_identify(src/navigation_) by extension 'ros'
+[1.770s] DEBUG:colcon.colcon_core.package_identification:Package 'src/navigation_' with type 'ros.ament_cmake' and name 'navigation_'
+[1.770s] Level 1:colcon.colcon_core.package_identification:_identify(src/object_tracking) by extensions ['ignore', 'ignore_ament_install']
+[1.770s] Level 1:colcon.colcon_core.package_identification:_identify(src/object_tracking) by extension 'ignore'
+[1.770s] Level 1:colcon.colcon_core.package_identification:_identify(src/object_tracking) by extension 'ignore_ament_install'
+[1.771s] Level 1:colcon.colcon_core.package_identification:_identify(src/object_tracking) by extensions ['colcon_pkg']
+[1.771s] Level 1:colcon.colcon_core.package_identification:_identify(src/object_tracking) by extension 'colcon_pkg'
+[1.771s] Level 1:colcon.colcon_core.package_identification:_identify(src/object_tracking) by extensions ['colcon_meta']
+[1.771s] Level 1:colcon.colcon_core.package_identification:_identify(src/object_tracking) by extension 'colcon_meta'
+[1.771s] Level 1:colcon.colcon_core.package_identification:_identify(src/object_tracking) by extensions ['ros']
+[1.771s] Level 1:colcon.colcon_core.package_identification:_identify(src/object_tracking) by extension 'ros'
+[1.772s] DEBUG:colcon.colcon_core.package_identification:Package 'src/object_tracking' with type 'ros.ament_python' and name 'object_tracking'
+[1.772s] Level 1:colcon.colcon_core.package_identification:_identify(src/simulation_) by extensions ['ignore', 'ignore_ament_install']
+[1.772s] Level 1:colcon.colcon_core.package_identification:_identify(src/simulation_) by extension 'ignore'
+[1.772s] Level 1:colcon.colcon_core.package_identification:_identify(src/simulation_) by extension 'ignore_ament_install'
+[1.772s] Level 1:colcon.colcon_core.package_identification:_identify(src/simulation_) by extensions ['colcon_pkg']
+[1.772s] Level 1:colcon.colcon_core.package_identification:_identify(src/simulation_) by extension 'colcon_pkg'
+[1.772s] Level 1:colcon.colcon_core.package_identification:_identify(src/simulation_) by extensions ['colcon_meta']
+[1.772s] Level 1:colcon.colcon_core.package_identification:_identify(src/simulation_) by extension 'colcon_meta'
+[1.772s] Level 1:colcon.colcon_core.package_identification:_identify(src/simulation_) by extensions ['ros']
+[1.773s] Level 1:colcon.colcon_core.package_identification:_identify(src/simulation_) by extension 'ros'
+[1.773s] DEBUG:colcon.colcon_core.package_identification:Package 'src/simulation_' with type 'ros.ament_cmake' and name 'simulation_'
+[1.773s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[1.773s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[1.773s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[1.773s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[1.773s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[1.883s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[1.883s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[1.923s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 348 installed packages in /opt/ros/humble
+[1.939s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[2.068s] Level 5:colcon.colcon_core.verb:set package 'arduino_bridge' build argument 'cmake_args' from command line to 'None'
+[2.068s] Level 5:colcon.colcon_core.verb:set package 'arduino_bridge' build argument 'cmake_target' from command line to 'None'
+[2.068s] Level 5:colcon.colcon_core.verb:set package 'arduino_bridge' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[2.068s] Level 5:colcon.colcon_core.verb:set package 'arduino_bridge' build argument 'cmake_clean_cache' from command line to 'False'
+[2.068s] Level 5:colcon.colcon_core.verb:set package 'arduino_bridge' build argument 'cmake_clean_first' from command line to 'False'
+[2.068s] Level 5:colcon.colcon_core.verb:set package 'arduino_bridge' build argument 'cmake_force_configure' from command line to 'False'
+[2.068s] Level 5:colcon.colcon_core.verb:set package 'arduino_bridge' build argument 'ament_cmake_args' from command line to 'None'
+[2.068s] Level 5:colcon.colcon_core.verb:set package 'arduino_bridge' build argument 'catkin_cmake_args' from command line to 'None'
+[2.068s] Level 5:colcon.colcon_core.verb:set package 'arduino_bridge' build argument 'catkin_skip_building_tests' from command line to 'False'
+[2.068s] DEBUG:colcon.colcon_core.verb:Building package 'arduino_bridge' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge', 'merge_install': False, 'path': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/arduino_bridge', 'symlink_install': False, 'test_result_base': None}
+[2.087s] Level 5:colcon.colcon_core.verb:set package 'navigation_' build argument 'cmake_args' from command line to 'None'
+[2.087s] Level 5:colcon.colcon_core.verb:set package 'navigation_' build argument 'cmake_target' from command line to 'None'
+[2.087s] Level 5:colcon.colcon_core.verb:set package 'navigation_' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[2.087s] Level 5:colcon.colcon_core.verb:set package 'navigation_' build argument 'cmake_clean_cache' from command line to 'False'
+[2.087s] Level 5:colcon.colcon_core.verb:set package 'navigation_' build argument 'cmake_clean_first' from command line to 'False'
+[2.087s] Level 5:colcon.colcon_core.verb:set package 'navigation_' build argument 'cmake_force_configure' from command line to 'False'
+[2.087s] Level 5:colcon.colcon_core.verb:set package 'navigation_' build argument 'ament_cmake_args' from command line to 'None'
+[2.087s] Level 5:colcon.colcon_core.verb:set package 'navigation_' build argument 'catkin_cmake_args' from command line to 'None'
+[2.087s] Level 5:colcon.colcon_core.verb:set package 'navigation_' build argument 'catkin_skip_building_tests' from command line to 'False'
+[2.087s] DEBUG:colcon.colcon_core.verb:Building package 'navigation_' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_', 'merge_install': False, 'path': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/navigation_', 'symlink_install': False, 'test_result_base': None}
+[2.105s] Level 5:colcon.colcon_core.verb:set package 'object_tracking' build argument 'cmake_args' from command line to 'None'
+[2.105s] Level 5:colcon.colcon_core.verb:set package 'object_tracking' build argument 'cmake_target' from command line to 'None'
+[2.105s] Level 5:colcon.colcon_core.verb:set package 'object_tracking' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[2.105s] Level 5:colcon.colcon_core.verb:set package 'object_tracking' build argument 'cmake_clean_cache' from command line to 'False'
+[2.105s] Level 5:colcon.colcon_core.verb:set package 'object_tracking' build argument 'cmake_clean_first' from command line to 'False'
+[2.105s] Level 5:colcon.colcon_core.verb:set package 'object_tracking' build argument 'cmake_force_configure' from command line to 'False'
+[2.105s] Level 5:colcon.colcon_core.verb:set package 'object_tracking' build argument 'ament_cmake_args' from command line to 'None'
+[2.105s] Level 5:colcon.colcon_core.verb:set package 'object_tracking' build argument 'catkin_cmake_args' from command line to 'None'
+[2.105s] Level 5:colcon.colcon_core.verb:set package 'object_tracking' build argument 'catkin_skip_building_tests' from command line to 'False'
+[2.105s] DEBUG:colcon.colcon_core.verb:Building package 'object_tracking' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/object_tracking', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking', 'merge_install': False, 'path': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/object_tracking', 'symlink_install': False, 'test_result_base': None}
+[2.123s] Level 5:colcon.colcon_core.verb:set package 'simulation_' build argument 'cmake_args' from command line to 'None'
+[2.123s] Level 5:colcon.colcon_core.verb:set package 'simulation_' build argument 'cmake_target' from command line to 'None'
+[2.123s] Level 5:colcon.colcon_core.verb:set package 'simulation_' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[2.123s] Level 5:colcon.colcon_core.verb:set package 'simulation_' build argument 'cmake_clean_cache' from command line to 'False'
+[2.123s] Level 5:colcon.colcon_core.verb:set package 'simulation_' build argument 'cmake_clean_first' from command line to 'False'
+[2.123s] Level 5:colcon.colcon_core.verb:set package 'simulation_' build argument 'cmake_force_configure' from command line to 'False'
+[2.123s] Level 5:colcon.colcon_core.verb:set package 'simulation_' build argument 'ament_cmake_args' from command line to 'None'
+[2.124s] Level 5:colcon.colcon_core.verb:set package 'simulation_' build argument 'catkin_cmake_args' from command line to 'None'
+[2.124s] Level 5:colcon.colcon_core.verb:set package 'simulation_' build argument 'catkin_skip_building_tests' from command line to 'False'
+[2.124s] DEBUG:colcon.colcon_core.verb:Building package 'simulation_' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_', 'merge_install': False, 'path': '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/simulation_', 'symlink_install': False, 'test_result_base': None}
+[2.141s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[2.159s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[2.160s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/arduino_bridge'
+[2.191s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[2.191s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.191s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.231s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/navigation_' with build type 'ament_cmake'
+[2.231s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/navigation_'
+[2.250s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.250s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.298s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/object_tracking' with build type 'ament_python'
+[2.298s] Level 1:colcon.colcon_core.shell:create_environment_hook('object_tracking', 'ament_prefix_path')
+[2.318s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/share/object_tracking/hook/ament_prefix_path.ps1'
+[2.319s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/share/object_tracking/hook/ament_prefix_path.dsv'
+[2.320s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/share/object_tracking/hook/ament_prefix_path.sh'
+[2.341s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.342s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.382s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/simulation_' with build type 'ament_cmake'
+[2.382s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/simulation_'
+[2.405s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.405s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.776s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_ -- -j8 -l8
+[3.157s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/object_tracking'
+[3.180s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[3.180s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[3.235s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_ -- -j8 -l8
+[3.238s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_ -- -j8 -l8
+[3.279s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_
+[3.288s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/arduino_bridge': PYTHONPATH=/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/arduino_bridge build --build-base /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/build install --record /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/install.log --single-version-externally-managed
+[3.300s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(navigation_)
+[3.305s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_ -- -j8 -l8
+[3.306s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_
+[3.342s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_' for CMake module files
+[3.343s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_' for CMake config files
+[3.343s] Level 1:colcon.colcon_core.shell:create_environment_hook('navigation_', 'cmake_prefix_path')
+[3.371s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/hook/cmake_prefix_path.ps1'
+[3.371s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/hook/cmake_prefix_path.dsv'
+[3.372s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/hook/cmake_prefix_path.sh'
+[3.373s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/bin'
+[3.373s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/lib/pkgconfig/navigation_.pc'
+[3.373s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/lib/python3.10/site-packages'
+[3.374s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/bin'
+[3.402s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/package.ps1'
+[3.403s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/package.dsv'
+[3.404s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/package.sh'
+[3.405s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/package.bash'
+[3.406s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/package.zsh'
+[3.408s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/colcon-core/packages/navigation_)
+[3.412s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_
+[3.427s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(simulation_)
+[3.432s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_
+[3.458s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_' for CMake module files
+[3.458s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_' for CMake config files
+[3.459s] Level 1:colcon.colcon_core.shell:create_environment_hook('simulation_', 'cmake_prefix_path')
+[3.491s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/hook/cmake_prefix_path.ps1'
+[3.492s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/hook/cmake_prefix_path.dsv'
+[3.493s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/hook/cmake_prefix_path.sh'
+[3.494s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/bin'
+[3.494s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/lib/pkgconfig/simulation_.pc'
+[3.495s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/lib/python3.10/site-packages'
+[3.495s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/bin'
+[3.544s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/package.ps1'
+[3.545s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/package.dsv'
+[3.546s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/package.sh'
+[3.547s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/package.bash'
+[3.548s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/package.zsh'
+[3.549s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/colcon-core/packages/simulation_)
+[3.599s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(navigation_)
+[3.642s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_' for CMake module files
+[3.643s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_' for CMake config files
+[3.644s] Level 1:colcon.colcon_core.shell:create_environment_hook('navigation_', 'cmake_prefix_path')
+[3.678s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/hook/cmake_prefix_path.ps1'
+[3.678s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/hook/cmake_prefix_path.dsv'
+[3.679s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/hook/cmake_prefix_path.sh'
+[3.680s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/bin'
+[3.680s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/lib/pkgconfig/navigation_.pc'
+[3.680s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/lib/python3.10/site-packages'
+[3.681s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/bin'
+[3.714s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/package.ps1'
+[3.715s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/package.dsv'
+[3.716s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/package.sh'
+[3.717s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/package.bash'
+[3.718s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/package.zsh'
+[3.719s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/colcon-core/packages/navigation_)
+[3.760s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(simulation_)
+[3.790s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_' for CMake module files
+[3.791s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_' for CMake config files
+[3.791s] Level 1:colcon.colcon_core.shell:create_environment_hook('simulation_', 'cmake_prefix_path')
+[3.819s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/hook/cmake_prefix_path.ps1'
+[3.821s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/hook/cmake_prefix_path.dsv'
+[3.822s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/hook/cmake_prefix_path.sh'
+[3.823s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/bin'
+[3.823s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/lib/pkgconfig/simulation_.pc'
+[3.824s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/lib/python3.10/site-packages'
+[3.824s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/bin'
+[3.852s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/package.ps1'
+[3.853s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/package.dsv'
+[3.853s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/package.sh'
+[3.854s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/package.bash'
+[3.854s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/package.zsh'
+[3.855s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/colcon-core/packages/simulation_)
+[3.929s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/arduino_bridge' returned '0': PYTHONPATH=/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/arduino_bridge build --build-base /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/build install --record /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/arduino_bridge/install.log --single-version-externally-managed
+[3.961s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge' for CMake module files
+[3.961s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge' for CMake config files
+[3.962s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/lib'
+[3.962s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/bin'
+[3.962s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/lib/pkgconfig/arduino_bridge.pc'
+[3.962s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/lib/python3.10/site-packages'
+[3.962s] Level 1:colcon.colcon_core.shell:create_environment_hook('arduino_bridge', 'pythonpath')
+[3.982s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/share/arduino_bridge/hook/pythonpath.ps1'
+[3.982s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/share/arduino_bridge/hook/pythonpath.dsv'
+[3.983s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/share/arduino_bridge/hook/pythonpath.sh'
+[3.983s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/bin'
+[3.983s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(arduino_bridge)
+[4.007s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/share/arduino_bridge/package.ps1'
+[4.008s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/share/arduino_bridge/package.dsv'
+[4.008s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/share/arduino_bridge/package.sh'
+[4.009s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/share/arduino_bridge/package.bash'
+[4.009s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/share/arduino_bridge/package.zsh'
+[4.010s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/share/colcon-core/packages/arduino_bridge)
+[4.014s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/object_tracking': PYTHONPATH=/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/object_tracking/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/object_tracking build --build-base /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/object_tracking/build install --record /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/object_tracking/install.log --single-version-externally-managed
+[4.636s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/object_tracking' returned '0': PYTHONPATH=/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/object_tracking/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/object_tracking build --build-base /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/object_tracking/build install --record /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/object_tracking/install.log --single-version-externally-managed
+[4.661s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking' for CMake module files
+[4.662s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking' for CMake config files
+[4.663s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/lib'
+[4.663s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/bin'
+[4.663s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/lib/pkgconfig/object_tracking.pc'
+[4.664s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/lib/python3.10/site-packages'
+[4.664s] Level 1:colcon.colcon_core.shell:create_environment_hook('object_tracking', 'pythonpath')
+[4.693s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/share/object_tracking/hook/pythonpath.ps1'
+[4.694s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/share/object_tracking/hook/pythonpath.dsv'
+[4.694s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/share/object_tracking/hook/pythonpath.sh'
+[4.695s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/bin'
+[4.695s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(object_tracking)
+[4.719s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/share/object_tracking/package.ps1'
+[4.720s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/share/object_tracking/package.dsv'
+[4.720s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/share/object_tracking/package.sh'
+[4.721s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/share/object_tracking/package.bash'
+[4.721s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/share/object_tracking/package.zsh'
+[4.721s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking/share/colcon-core/packages/object_tracking)
+[4.722s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[4.722s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[4.722s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[4.722s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[4.765s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[4.765s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[4.765s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[4.787s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[4.814s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/local_setup.ps1'
+[4.816s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/_local_setup_util_ps1.py'
+[4.819s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/setup.ps1'
+[4.846s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/local_setup.sh'
+[4.848s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/_local_setup_util_sh.py'
+[4.849s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/setup.sh'
+[4.877s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/local_setup.bash'
+[4.878s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/setup.bash'
+[4.902s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/local_setup.zsh'
+[4.903s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/setup.zsh'
