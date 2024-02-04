@@ -1,0 +1,33 @@
+[1.287s] Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/broadcaster:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge:/opt/ros/humble /usr/bin/cmake --build /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_ -- -j8 -l8
+[1.361s] Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/broadcaster:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge:/opt/ros/humble /usr/bin/cmake --build /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_ -- -j8 -l8
+[1.496s] Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/broadcaster:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge:/opt/ros/humble /usr/bin/cmake --install /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_
+[1.512s] -- Install configuration: ""
+[1.512s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//launch
+[1.513s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//launch/spawn_turtlebot3.launch.py
+[1.513s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//launch/yantra_world.launch.py
+[1.514s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//launch/robot_state_publisher.launch.py
+[1.514s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//worlds
+[1.515s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//worlds/yantra.world
+[1.515s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//models
+[1.516s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//models/yantrabot
+[1.516s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//models/yantrabot/model.sdf
+[1.516s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//models/yantrabot/model.config
+[1.517s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//models/yantraarena
+[1.518s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//models/yantraarena/model.sdf
+[1.518s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_//models/yantraarena/model.config
+[1.518s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/ament_index/resource_index/package_run_dependencies/simulation_
+[1.518s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/ament_index/resource_index/parent_prefix_path/simulation_
+[1.519s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/environment/ament_prefix_path.sh
+[1.519s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/environment/ament_prefix_path.dsv
+[1.519s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/environment/path.sh
+[1.519s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/environment/path.dsv
+[1.519s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/local_setup.bash
+[1.519s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/local_setup.sh
+[1.520s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/local_setup.zsh
+[1.520s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/local_setup.dsv
+[1.520s] -- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/package.dsv
+[1.520s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/ament_index/resource_index/packages/simulation_
+[1.520s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/cmake/simulation_Config.cmake
+[1.520s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/cmake/simulation_Config-version.cmake
+[1.520s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/simulation_/share/simulation_/package.xml
+[1.523s] Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/broadcaster:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge:/opt/ros/humble /usr/bin/cmake --install /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/simulation_

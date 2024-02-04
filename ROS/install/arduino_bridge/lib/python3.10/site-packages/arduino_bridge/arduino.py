@@ -2,12 +2,13 @@ import rclpy
 # import rospy
 # import tf
 import serial
+import numpy as np
 from math import sin,cos,pi 
 from rclpy.node import Node
 from nav_msgs.msg import Odometry
 # from geometry_msgs import Vector3Stamped
 from geometry_msgs.msg import Twist , Quaternion
-from tf2_ros import TransformBroadcaster
+# from tf2_ros import TransformBroadcaster
 
 # global arduino 
 # arduino = serial.Serial('/dev/ttyACM0',9600)
@@ -46,7 +47,32 @@ class OdometryPublisher(Node):
         self.odom_frame_id = 'odom'
         # global arduino
         self.arduino = serial.Serial('/dev/ttyACM0',9600)
-        self.odomBroadcaster = TransformBroadcaster(self)
+        # self.odomBroadcaster = TransformBroadcaster(self)
+
+
+    # def quaternion_from_euler(self,ai, aj, ak):
+    #     ai /= 2.0
+    #     aj /= 2.0
+    #     ak /= 2.0
+    #     ci = cos(ai)
+    #     cj = cos(aj)
+    #     si = sin(ai)
+    #     sj = sin(aj)
+    #     ck = cos(ak)
+    #     sk = sin(ak)
+    #     cc = ci*ck
+    #     cs = ci*sk
+    #     sc = si*ck
+    #     ss = si*sk
+
+    #     q = np.empty((4, ))
+    #     q[0] = cj*sc - sj*cs
+    #     q[1] = cj*ss + sj*cc
+    #     q[2] = cj*cs - sj*sc
+    #     q[3] = cj*cc + sj*ss
+
+    #     return q
+
 
     def callback_cmd_vel(self, data : Twist):
         demandx = data.linear.x
@@ -141,6 +167,29 @@ class OdometryPublisher(Node):
         odom.twist.twist.linear.y = 0.0
         odom.twist.twist.angular.z = omega
         self.publisher_.publish(odom)
+        
+        # t = TransformStamped()
+        # # Read message content and assign it to
+        # # corresponding tf variables
+        # t.header.stamp = self.get_clock().now().to_msg()
+        # t.header.frame_id = self.odom_frame_id
+        # t.child_frame_id = self.base_frame_id
+
+        # # Turtle only exists in 2D, thus we get x and y translation
+        # # coordinates from the message and set the z coordinate to 0
+        # t.transform.translation.x = self.x
+        # t.transform.translation.y = self.y
+        # t.transform.translation.z = 0.0
+
+        # # For the same reason, turtle can only rotate around one axis
+        # # and this why we set rotation in x and y to 0 and obtain
+        # # rotation in z axis from the message
+        # q = self.quaternion_from_euler(0, 0, self.theta)
+        # t.transform.rotation.x = q[0]
+        # t.transform.rotation.y = q[1]
+        # t.transform.rotation.z = q[2]
+        # t.transform.rotation.w = q[3]
+        # self.odomBroadcaster.sendTransform(t)
     
         # msg = Odometry()
         # msg.header.stamp = self.get_clock().now().to_msg()

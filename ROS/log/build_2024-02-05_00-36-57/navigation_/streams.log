@@ -1,0 +1,24 @@
+[0.638s] Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge:/opt/ros/humble /usr/bin/cmake --build /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_ -- -j8 -l8
+[1.020s] Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge:/opt/ros/humble /usr/bin/cmake --build /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_ -- -j8 -l8
+[1.056s] Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge:/opt/ros/humble /usr/bin/cmake --install /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_
+[1.068s] -- Install configuration: ""
+[1.069s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/launch
+[1.069s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/launch/mapping.launch.py
+[1.069s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/config
+[1.070s] -- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/config/turtlebot3_lds_2d.lua
+[1.070s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/ament_index/resource_index/package_run_dependencies/navigation_
+[1.070s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/ament_index/resource_index/parent_prefix_path/navigation_
+[1.070s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/environment/ament_prefix_path.sh
+[1.070s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/environment/ament_prefix_path.dsv
+[1.070s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/environment/path.sh
+[1.070s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/environment/path.dsv
+[1.072s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/local_setup.bash
+[1.072s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/local_setup.sh
+[1.073s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/local_setup.zsh
+[1.074s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/local_setup.dsv
+[1.075s] -- Installing: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/package.dsv
+[1.075s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/ament_index/resource_index/packages/navigation_
+[1.076s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/cmake/navigation_Config.cmake
+[1.076s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/cmake/navigation_Config-version.cmake
+[1.076s] -- Up-to-date: /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/navigation_/share/navigation_/package.xml
+[1.077s] Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/object_tracking:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/arduino_bridge:/opt/ros/humble /usr/bin/cmake --install /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/navigation_

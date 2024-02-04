@@ -1,0 +1,25 @@
+[2.247s] Invoking command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/broadcaster': PYTHONPATH=/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/broadcaster/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/broadcaster/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/broadcaster build --build-base /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/broadcaster/build install --record /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/broadcaster/install.log --single-version-externally-managed
+[2.777s] running egg_info
+[2.778s] writing ../../build/broadcaster/broadcaster.egg-info/PKG-INFO
+[2.779s] writing dependency_links to ../../build/broadcaster/broadcaster.egg-info/dependency_links.txt
+[2.780s] writing entry points to ../../build/broadcaster/broadcaster.egg-info/entry_points.txt
+[2.780s] writing requirements to ../../build/broadcaster/broadcaster.egg-info/requires.txt
+[2.780s] writing top-level names to ../../build/broadcaster/broadcaster.egg-info/top_level.txt
+[2.784s] reading manifest file '../../build/broadcaster/broadcaster.egg-info/SOURCES.txt'
+[2.785s] adding license file 'LICENSE'
+[2.787s] writing manifest file '../../build/broadcaster/broadcaster.egg-info/SOURCES.txt'
+[2.788s] running build
+[2.788s] running build_py
+[2.788s] copying broadcaster/broadcast.py -> /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/broadcaster/build/lib/broadcaster
+[2.789s] running install
+[2.789s] running install_lib
+[2.791s] copying /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/broadcaster/build/lib/broadcaster/broadcast.py -> /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/broadcaster/lib/python3.10/site-packages/broadcaster
+[2.793s] byte-compiling /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/broadcaster/lib/python3.10/site-packages/broadcaster/broadcast.py to broadcast.cpython-310.pyc
+[2.794s] running install_data
+[2.795s] running install_egg_info
+[2.799s] removing '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/broadcaster/lib/python3.10/site-packages/broadcaster-0.0.0-py3.10.egg-info' (and everything under it)
+[2.799s] Copying ../../build/broadcaster/broadcaster.egg-info to /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/broadcaster/lib/python3.10/site-packages/broadcaster-0.0.0-py3.10.egg-info
+[2.801s] running install_scripts
+[2.843s] Installing broadcast script to /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/broadcaster/lib/broadcaster
+[2.844s] writing list of installed files to '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/broadcaster/install.log'
+[3.064s] Invoked command in '/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/src/broadcaster' returned '0': PYTHONPATH=/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/broadcaster/prefix_override:/home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/install/broadcaster/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/broadcaster build --build-base /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/broadcaster/build install --record /home/pawan/Projects/Yantra/Yantra-Autonomus-Industry/ROS/build/broadcaster/install.log --single-version-externally-managed
