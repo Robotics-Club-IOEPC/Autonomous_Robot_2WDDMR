@@ -7,6 +7,8 @@
   <maintainer email="shahpawan56@gmail.com">pawan</maintainer>
   <license>Apache-2.0</license>
 
+  <depend>rclpy</depend>
+
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
   <test_depend>ament_pep257</test_depend>
@@ -15,8 +17,8 @@
   <exec_depend>rosserial</exec_depend>
   <build_depend>tf</build_depend>
   <build_depend>rospy</build_depend>
-  <exec_depend>tf</run_depend>
-  <exec_depend>rospy</run_depend>
+  <exec_depend>tf</exec_depend>
+  <exec_depend>rospy</exec_depend>
 
   <export>
     <build_type>ament_python</build_type>
