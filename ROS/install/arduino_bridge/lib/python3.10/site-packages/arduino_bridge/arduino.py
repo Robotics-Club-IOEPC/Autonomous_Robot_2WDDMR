@@ -1,12 +1,13 @@
 import rclpy
-import rospy
+# import rospy
+# import tf
 import serial
 from math import sin,cos,pi 
 from rclpy.node import Node
 from nav_msgs.msg import Odometry
 # from geometry_msgs import Vector3Stamped
 from geometry_msgs.msg import Twist , Quaternion
-from tf.broadcaster import TransformBroadcaster
+from tf2_ros import TransformBroadcaster
 
 # global arduino 
 # arduino = serial.Serial('/dev/ttyACM0',9600)
@@ -41,8 +42,11 @@ class OdometryPublisher(Node):
         self.theta = 0
         self.x = 0
         self.y = 0
+        self.base_frame_id = 'base_link'
+        self.odom_frame_id = 'odom'
         # global arduino
         self.arduino = serial.Serial('/dev/ttyACM0',9600)
+        self.odomBroadcaster = TransformBroadcaster(self)
 
     def callback_cmd_vel(self, data : Twist):
         demandx = data.linear.x
@@ -115,26 +119,26 @@ class OdometryPublisher(Node):
         quaternion = Quaternion()
         quaternion.x = 0.0
         quaternion.y = 0.0
-        quaternion.z = sin( self.th / 2 )
-        quaternion.w = cos( self.th / 2 )
-        self.odomBroadcaster.sendTransform(
-            (self.x, self.y, 0),
-            (quaternion.x, quaternion.y, quaternion.z, quaternion.w),
-            rospy.Time.now(),
-            self.base_frame_id,
-            self.odom_frame_id
-            )
+        quaternion.z = sin( self.theta / 2 )
+        quaternion.w = cos( self.theta / 2 )
+        # self.odomBroadcaster.sendTransform(
+        #     (self.x, self.y, 0),
+        #     (quaternion.x, quaternion.y, quaternion.z, quaternion.w),
+        #     self.get_clock().now().to_msg(),
+        #     self.base_frame_id,
+        #     self.odom_frame_id
+        #     )
             
         odom = Odometry()
         odom.header.stamp = self.get_clock().now().to_msg()
-        odom.header.frame_id = "odom"
+        odom.header.frame_id = self.odom_frame_id
         odom.pose.pose.position.x = self.x
         odom.pose.pose.position.y = self.y
-        odom.pose.pose.position.z = 0
+        odom.pose.pose.position.z = 0.0
         odom.pose.pose.orientation = quaternion
-        odom.child_frame_id = "base_link"
+        odom.child_frame_id = self.base_frame_id
         odom.twist.twist.linear.x = v_rx
-        odom.twist.twist.linear.y = 0
+        odom.twist.twist.linear.y = 0.0
         odom.twist.twist.angular.z = omega
         self.publisher_.publish(odom)
     
