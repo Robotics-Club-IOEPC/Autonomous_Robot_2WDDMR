@@ -128,7 +128,7 @@ class OdometryPublisher(Node):
         # R = (self.wheel_sepration/2)*((v_left+v_right)/(v_right-v_left))
         
         # ICC = [self.x- R * sin(self.theta), self.y + R * cos(self.theta)]
-        dt = 0.1
+        dt = 0.01
         delta_x = v_rx * cos(self.theta) * dt
         delta_y = v_rx * sin(self.theta) * dt
         delta_theta = omega * dt
