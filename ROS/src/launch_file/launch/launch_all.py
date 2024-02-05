@@ -3,6 +3,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.actions import Node
 from launch.substitutions import Command
 import os
+from launch.actions import TimerAction
 from ament_index_python.packages import get_package_share_path
 
 def generate_launch_description():
@@ -72,8 +73,13 @@ def generate_launch_description():
 
     return LaunchDescription([
         arduino_bridge_node,
-        rplidar_node,
-        broadcaster_node,
-        cartographer_first,
-        cartographer_second
+        TimerAction(
+            period=5.0,  # Delay in seconds before launching the node
+            actions=[
+                rplidar_node,
+                broadcaster_node,
+                cartographer_first,
+                cartographer_second    
+            ]
+        ),
     ])
