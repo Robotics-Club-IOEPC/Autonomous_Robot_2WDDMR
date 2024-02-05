@@ -1,3 +1,7 @@
 __pycache__
 env
 bot-mapping/reference_pygame/*
+# ROS folders
+ROS/build/
+ROS/install/
+ROS/log/
