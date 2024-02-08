@@ -57,7 +57,7 @@ class FindCorner(Node):
 
         d = 1.5
         
-        if regions["front"] > d:
+        if regions["front"] > d and regions["fleft"] > d and regions["fright"] > d:
             self.state_discription = "case-1 none"
             self.change_state(0)
             
