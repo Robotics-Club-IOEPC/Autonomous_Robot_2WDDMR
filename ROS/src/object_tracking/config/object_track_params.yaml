@@ -1,4 +1,4 @@
-detect_ball:
+detect_object:
   ros__parameters:
     # tuning_mode: false # Could set this here but leave it off so it can be easily set by the launch script
     x_min: 0
