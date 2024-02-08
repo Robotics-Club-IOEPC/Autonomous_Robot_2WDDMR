@@ -26,7 +26,9 @@ def find_object(image,tuning_params,objects):
     #- Apply HSV threshold
         thresh_min = (tuning_params[f"h_min_{i}"], tuning_params[f"s_min_{i}"], tuning_params[f"v_min_{i}"])
         thresh_max = (tuning_params[f"h_max_{i}"], tuning_params[f"s_max_{i}"], tuning_params[f"v_max_{i}"])
-        keypoints_normalized[i],image,tuining_image[i] = object_detection(working_image,image,tuning_params,thresh_min,thresh_max,search_window_px)
+        sz_min = tuning_params[f"sz_min_{i}"]
+        sz_max = tuning_params[f"sz_max_{i}"]
+        keypoints_normalized[i],image,tuining_image[i] = object_detection(working_image,image,thresh_min,thresh_max,sz_min,sz_max)
         # object_detection(working_image,image,tuning_params,thresh_min,thresh_max,search_window_px)
     
     return keypoints_normalized,image,tuining_image
@@ -82,8 +84,8 @@ def detect_object(frame,frame_size,color_range):
     cv.imshow('filter',filter)
 
 def get_tuning_params(objects):
-    trackbar_names_tuning = ["x_min","x_max","y_min","y_max","sz_min","sz_max"]
-    trackbar_names_objects = ["h_min","h_max","s_min","s_max","v_min","v_max"]
+    trackbar_names_tuning = ["x_min","x_max","y_min","y_max"]
+    trackbar_names_objects = ["h_min","h_max","s_min","s_max","v_min","v_max","sz_min","sz_max"]
     params = {}
     for key in trackbar_names_tuning:
         params[key] = cv.getTrackbarPos(key, "Tuning")
@@ -105,8 +107,7 @@ def create_tuning_window(initial_values,objects):
     cv.createTrackbar("x_max","Tuning",initial_values['x_max'],100,no_op)
     cv.createTrackbar("y_min","Tuning",initial_values['y_min'],100,no_op)
     cv.createTrackbar("y_max","Tuning",initial_values['y_max'],100,no_op)
-    cv.createTrackbar("sz_min","Tuning",initial_values['sz_min'],100,no_op)
-    cv.createTrackbar("sz_max","Tuning",initial_values['sz_max'],100,no_op)
+    
     for i in range (objects):
         window_name = f"Object_{i}"
         cv.namedWindow(window_name, cv.WINDOW_NORMAL)
@@ -116,7 +117,8 @@ def create_tuning_window(initial_values,objects):
         cv.createTrackbar(f"s_max_{i}",window_name,initial_values[f's_max_{i}'],255,no_op)
         cv.createTrackbar(f"v_min_{i}",window_name,initial_values[f'v_min_{i}'],255,no_op)
         cv.createTrackbar(f"v_max_{i}",window_name,initial_values[f'v_max_{i}'],255,no_op)
-    
+        cv.createTrackbar(f"sz_min_{i}",window_name,initial_values[f'sz_min_{i}'],100,no_op)
+        cv.createTrackbar(f"sz_max_{i}",window_name,initial_values[f'sz_max_{i}'],100,no_op)
     
 
 
@@ -124,7 +126,7 @@ def no_op(x):
     pass
 
 
-def object_detection(working_image,image,tuning_params,thresh_min, thresh_max,search_window_px):
+def object_detection(working_image,image,tuning_params,thresh_min, thresh_max,sz_min,sz_max):
     working_image_1    = cv.inRange(working_image, thresh_min, thresh_max)
     # Dilate and Erode
     working_image_1 = cv.dilate(working_image_1, None, iterations=2)
@@ -164,8 +166,8 @@ def object_detection(working_image,image,tuning_params,thresh_min, thresh_max,se
     # cv.imshow('working_image',working_image)
     canny = cv.Canny(working_image_1,100,150)
     contours, hierarchies  = cv.findContours(canny, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE)
-    size_min_px = tuning_params['sz_min']*working_image_1.shape[1]*working_image_1.shape[0]/100.0
-    size_max_px = tuning_params['sz_max']*working_image_1.shape[1]*working_image_1.shape[0]/100.0
+    size_min_px = sz_min*working_image_1.shape[1]*working_image_1.shape[0]/100.0
+    size_max_px = sz_max*working_image_1.shape[1]*working_image_1.shape[0]/100.0
     # cv.imshow("Canny",canny)
     cnt = []
     area = [None]*len(contours)

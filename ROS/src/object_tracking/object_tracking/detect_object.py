@@ -39,14 +39,13 @@ class DetectBall(Node):
                                ]
 
         self.objects = 4
+        self.corner = 4
         self.declare_parameter('tuning_mode', False)
 
         self.declare_parameter("x_min",0)
         self.declare_parameter("x_max",100)
         self.declare_parameter("y_min",0)
         self.declare_parameter("y_max",100)
-        self.declare_parameter("sz_min",0)
-        self.declare_parameter("sz_max",100)
         for i in range(self.objects):
             self.declare_parameter(f"h_min_{i}",0)
             self.declare_parameter(f"h_max_{i}",180)
@@ -54,6 +53,8 @@ class DetectBall(Node):
             self.declare_parameter(f"s_max_{i}",255)
             self.declare_parameter(f"v_min_{i}",0)
             self.declare_parameter(f"v_max_{i}",255)
+            self.declare_parameter(f"sz_min_{i}",0)
+            self.declare_parameter(f"sz_max_{i}",100)
             
         
         self.tuning_mode = self.get_parameter('tuning_mode').get_parameter_value().bool_value
@@ -61,9 +62,7 @@ class DetectBall(Node):
             'x_min': self.get_parameter('x_min').get_parameter_value().integer_value,
             'x_max': self.get_parameter('x_max').get_parameter_value().integer_value,
             'y_min': self.get_parameter('y_min').get_parameter_value().integer_value,
-            'y_max': self.get_parameter('y_max').get_parameter_value().integer_value,
-            'sz_min': self.get_parameter('sz_min').get_parameter_value().integer_value,
-            'sz_max': self.get_parameter('sz_max').get_parameter_value().integer_value
+            'y_max': self.get_parameter('y_max').get_parameter_value().integer_value
         }
         for i in range(self.objects):
                 self.tuning_params[f'h_min_{i}'] = self.get_parameter(f'h_min_{i}').get_parameter_value().integer_value
@@ -73,6 +72,8 @@ class DetectBall(Node):
                 self.tuning_params[f'v_min_{i}'] = self.get_parameter(f'v_min_{i}').get_parameter_value().integer_value
                 self.tuning_params[f'v_max_{i}'] = self.get_parameter(f'v_max_{i}').get_parameter_value().integer_value 
                 self.tuning_params[f'h_min_{i}'] = self.get_parameter(f'h_min_{i}').get_parameter_value().integer_value
+                self.tuning_params[f'sz_min_{i}'] = self.get_parameter(f'sz_min_{i}').get_parameter_value().integer_value
+                self.tuning_params[f'sz_max_{i}'] = self.get_parameter(f'sz_max_{i}').get_parameter_value().integer_value
             
 
         self.bridge = CvBridge()

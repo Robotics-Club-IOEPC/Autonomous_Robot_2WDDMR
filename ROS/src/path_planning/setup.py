@@ -20,6 +20,8 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+            'corner_finding = path_planning.corner_finding:main',
+            'wall_follow = path_planning.wall_follow:main'
         ],
     },
 )
