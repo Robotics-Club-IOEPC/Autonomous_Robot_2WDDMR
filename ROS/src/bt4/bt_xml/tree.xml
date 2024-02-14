@@ -1,0 +1,35 @@
+<root>
+    <BehaviorTree ID="MainTree">
+        <Sequence name="find_object">
+            <Fallback name="marker_fallback">
+                <MarkerAvailable name="marker_available" />
+                <FindObject name="find_object" />
+            </Fallback>
+
+            <FindObjectPath name="find_object_path" />
+        </Sequence>
+        <Sequence name="pick_object">
+            <Fallback name="gripper_open_fallback">
+                <GripperOpen name="gripper_open" />
+                <OpenGripper name="open_gripper" />
+            </Fallback>
+            <Fallback name="object_fallback">
+                <ObjectNear name="object_near"/>
+                <ApproachObject name="approach_object" />
+            </Fallback>
+            <Fallback name="gripper_close_fallback">
+                <GripperClose name="gripper_close" />
+                <CloseGripper name="close_gripper" />
+            </Fallback>
+        </Sequence>
+        <Sequence name="place_object">
+            <Fallback name="corner_available_fallback">
+                <CornerAvailable name="corner_available" />
+                <FindCorner name="find_corner" />
+            </Fallback>
+            <Fallback name="corner_approach_fallback">
+                <OpenGripper name="open_gripper" />
+            </Fallback>
+        </Sequence>
+    </BehaviorTree>
+</root>

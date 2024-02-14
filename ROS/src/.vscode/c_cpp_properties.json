@@ -1,0 +1,24 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/bt4/include/**",
+        "/home/sudipnext/Downloads/BehaviorTree.ROS2-humble/ros2_ws/install/btcpp_ros2_interfaces/include/**",
+        "/home/sudipnext/Downloads/BehaviorTree.ROS2-humble/ros2_ws/install/behaviortree_ros2/include/**",
+        "/opt/ros/humble/include/**",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/src/bt4/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}
