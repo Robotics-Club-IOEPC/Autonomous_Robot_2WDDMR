@@ -1,5 +1,0 @@
-#defines 4 objects location in x y and theta
-location1:[-1.5, 0.5, -2.57]
-location2:[-1.5, -0.5, 2]
-location3:[-0.5, 0.5, 1]
-location4:[-0.5, -0.5, 3]

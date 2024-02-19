@@ -97,6 +97,17 @@ private:
             object_found_ = true;
         }
     }
+    BT::NodeStatus onStart() override
+    {
+    // provide an implementation
+    return BT::NodeStatus::RUNNING;
+    }
+
+    void onHalted() override
+    {
+    // provide an implementation
+        object_found_ = false;
+    }
 
     BT::NodeStatus onRunning() override
     {
@@ -135,6 +146,19 @@ private:
         path_publisher_->publish(path);
 
         return BT::NodeStatus::SUCCESS;
+    }
+    BT::NodeStatus onStart() override
+    {
+    // provide an implementation
+    return BT::NodeStatus::RUNNING;
+    }
+
+    void onHalted() override
+    {
+    // provide an implementation
+    // You might want to stop the path finding here
+    nav_msgs::msg::Path path;
+    path_publisher_->publish(path); // Publish an empty path
     }
 };
 
@@ -205,6 +229,20 @@ private:
             return BT::NodeStatus::RUNNING;
         }
     }
+    BT::NodeStatus onStart() override
+    {
+    // provide an implementation
+    return BT::NodeStatus::RUNNING;
+    }
+
+    void onHalted() override
+    {
+    // provide an implementation
+    // You might want to stop the gripper action here
+    auto message = std_msgs::msg::Int8();
+    message.data = 0; // Stop the gripper
+    gripper_command_publisher_->publish(message);
+    }
 };
 
 // the ir checks for the object and if the object is near if not near returns failure
@@ -258,6 +296,21 @@ private:
 
         return BT::NodeStatus::RUNNING;
     }
+    BT::NodeStatus onStart() override
+    {
+    // provide an implementation
+    return BT::NodeStatus::RUNNING;
+    }
+
+    void onHalted() override
+    {
+    // provide an implementation
+    // You might want to stop the robot here
+    geometry_msgs::msg::Twist cmd_vel;
+    cmd_vel.linear.x = 0.0; // Stop the robot
+    cmd_vel_publisher_->publish(cmd_vel);
+    }
+
 };
 
 class GripperClose : public BT::ConditionNode
@@ -324,6 +377,20 @@ private:
 
             return BT::NodeStatus::RUNNING;
         }
+    }
+    BT::NodeStatus onStart() override
+    {
+    // provide an implementation
+    return BT::NodeStatus::RUNNING;
+    }
+
+    void onHalted() override
+    {
+    // provide an implementation
+    // You might want to stop the gripper action here
+    auto message = std_msgs::msg::Int8();
+    message.data = 0; // Stop the gripper
+    gripper_command_publisher_->publish(message);
     }
 };
 
@@ -392,6 +459,21 @@ private:
         }
         // Command the robot to start the wall following algorithm
     }
+    BT::NodeStatus onStart() override
+    {
+    // provide an implementation
+    return BT::NodeStatus::RUNNING;
+    }
+
+    void onHalted() override
+    {
+    // provide an implementation
+    // You might want to stop the wall following algorithm here
+    auto message = std_msgs::msg::Int8();
+    message.data = 0; // Stop the wall following algorithm
+    wall_following_command_publisher_->publish(message);
+    }
+
 };
 
 // class ApproachCorner : public BT::StatefulActionNode

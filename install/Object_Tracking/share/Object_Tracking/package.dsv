@@ -1,6 +1,0 @@
-source;share/Object_Tracking/hook/pythonpath.ps1
-source;share/Object_Tracking/hook/pythonpath.dsv
-source;share/Object_Tracking/hook/pythonpath.sh
-source;share/Object_Tracking/hook/ament_prefix_path.ps1
-source;share/Object_Tracking/hook/ament_prefix_path.dsv
-source;share/Object_Tracking/hook/ament_prefix_path.sh

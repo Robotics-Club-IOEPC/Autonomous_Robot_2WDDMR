@@ -3,7 +3,7 @@
 using namespace std::chrono_literals;
 
 const std::string bt_xml_dir =
-    ament_index_cpp::get_package_share_directory("tb3_autonomy") + "/bt_xml";
+    ament_index_cpp::get_package_share_directory("bt4") + "/bt_xml";
 
 AutonomyNode::AutonomyNode(const std::string &nodeName) : Node(nodeName)
 {
@@ -53,7 +53,7 @@ void AutonomyNode::create_behavior_tree()
     register_node<CloseGripper>(factory, "CloseGripper", shared_from_this());
     register_node<CornerAvailable>(factory, "CornerAvailable", shared_from_this());
     register_node<FindCorner>(factory, "FindCorner", shared_from_this());
-    register_node<ApproachCorner>(factory, "ApproachCorner", shared_from_this());
+    // register_node<ApproachCorner>(factory, "ApproachCorner", shared_from_this());
     
 
   RCLCPP_INFO(get_logger(), bt_xml_dir.c_str());
