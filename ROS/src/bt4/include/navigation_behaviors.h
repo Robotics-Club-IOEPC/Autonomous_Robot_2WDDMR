@@ -346,9 +346,9 @@ public:
     CloseGripper(const std::string &name, const BT::NodeConfiguration &config, rclcpp::Node::SharedPtr node_ptr)
         : BT::StatefulActionNode(name, config), node_ptr_(node_ptr)
     {
-        gripper_command_publisher_ = node_ptr_->create_publisher<std_msgs::msg::Int8>("/gripper_command", 10);
+        gripper_command_publisher_ = node_ptr_->create_publisher<std_msgs::msg::Int8>("/gripper_cmd", 10);
         gripper_command_subscriber = node_ptr_->create_subscription<std_msgs::msg::Bool>(
-            "/gripper_command", 10, std::bind(&CloseGripper::gripperCommandCallback, this, std::placeholders::_1));
+            "/gripper_state", 10, std::bind(&CloseGripper::gripperCommandCallback, this, std::placeholders::_1));
     }
 
 private:
