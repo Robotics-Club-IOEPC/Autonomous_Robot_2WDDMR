@@ -23,6 +23,8 @@ setup(
         'console_scripts': [
             'track_object = object_tracking.detect_object:main',
             'track_object_3d = object_tracking.detect_object_3d:main',
+            'track_corner = object_tracking.detect_corner:main',
+            'track_corner_3d = object_tracking.detect_corner_3d:main',
         ],
     },
 )
