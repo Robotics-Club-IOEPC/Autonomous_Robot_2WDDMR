@@ -37,6 +37,7 @@
 // };
 
 // check if the marker is available or not in rviz it will subscribe to an topic which will pass the marker status
+
 class MarkerAvailable : public BT::ConditionNode
 {
 public:
@@ -57,12 +58,26 @@ private:
         if (msg->data == true)
         {
             marker_available_ = true;
+            RCLCPP_INFO(node_ptr_->get_logger(), "Marker is available");
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Marker is not available");
         }
     }
 
     BT::NodeStatus tick() override
     {
-        return marker_available_ ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
+        if(marker_available_)
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "MarkerAvailable-Tick: SUCCESS");
+            return BT::NodeStatus::SUCCESS;
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "MarkerAvailable-Tick: FAILURE");
+            return BT::NodeStatus::FAILURE;
+        }
     }
 };
 
@@ -91,27 +106,41 @@ private:
 
     void objectCallback(const std_msgs::msg::Bool::SharedPtr msg)
     {
-
         if (msg->data == true)
         {
             object_found_ = true;
+            RCLCPP_INFO(node_ptr_->get_logger(), "Object is found");
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Object is not found");
         }
     }
+
     BT::NodeStatus onStart() override
     {
-    // provide an implementation
-    return BT::NodeStatus::RUNNING;
+        RCLCPP_INFO(node_ptr_->get_logger(), "onStart: RUNNING");
+        return BT::NodeStatus::RUNNING;
     }
 
     void onHalted() override
     {
-    // provide an implementation
         object_found_ = false;
+        RCLCPP_INFO(node_ptr_->get_logger(), "onHalted: Object search halted");
     }
 
     BT::NodeStatus onRunning() override
     {
-        return object_found_ ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
+        if(object_found_)
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "onRunning: SUCCESS");
+            return BT::NodeStatus::SUCCESS;
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "onRunning: FAILURE");
+            return BT::NodeStatus::FAILURE;
+        }
     }
 };
 
@@ -137,6 +166,7 @@ private:
     {
         // Update the object's pose
         object_pose_.pose = *msg;
+        RCLCPP_INFO(node_ptr_->get_logger(), "Object pose updated");
     }
 
     BT::NodeStatus onRunning() override
@@ -145,20 +175,21 @@ private:
         path.poses.push_back(object_pose_);
         path_publisher_->publish(path);
 
+        RCLCPP_INFO(node_ptr_->get_logger(), "onRunning: Path published");
         return BT::NodeStatus::SUCCESS;
     }
+
     BT::NodeStatus onStart() override
     {
-    // provide an implementation
-    return BT::NodeStatus::RUNNING;
+        RCLCPP_INFO(node_ptr_->get_logger(), "onStart: RUNNING");
+        return BT::NodeStatus::RUNNING;
     }
 
     void onHalted() override
     {
-    // provide an implementation
-    // You might want to stop the path finding here
-    nav_msgs::msg::Path path;
-    path_publisher_->publish(path); // Publish an empty path
+        nav_msgs::msg::Path path;
+        path_publisher_->publish(path); // Publish an empty path
+        RCLCPP_INFO(node_ptr_->get_logger(), "onHalted: Path finding halted, empty path published");
     }
 };
 
@@ -182,11 +213,28 @@ private:
     {
         // Update the gripper's state
         gripper_open_ = msg->data;
+        if (gripper_open_)
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Gripper is open");
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Gripper is closed");
+        }
     }
 
     BT::NodeStatus tick() override
     {
-        return gripper_open_ ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
+        if (gripper_open_)
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Tick: SUCCESS");
+            return BT::NodeStatus::SUCCESS;
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Tick: FAILURE");
+            return BT::NodeStatus::FAILURE;
+        }
     }
 };
 
@@ -211,12 +259,21 @@ private:
     {
         // Update the gripper's state
         gripper_open_ = msg->data;
+        if (gripper_open_)
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Gripper is open");
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Gripper is closed");
+        }
     }
 
     BT::NodeStatus onRunning() override
     {
         if (gripper_open_)
         {
+            RCLCPP_INFO(node_ptr_->get_logger(), "onRunning: SUCCESS");
             return BT::NodeStatus::SUCCESS;
         }
         else
@@ -225,27 +282,30 @@ private:
             auto message = std_msgs::msg::Int8();
             message.data = 1;
             gripper_command_publisher_->publish(message);
+            RCLCPP_INFO(node_ptr_->get_logger(), "onRunning: Command sent to open the gripper");
 
             return BT::NodeStatus::RUNNING;
         }
     }
+
     BT::NodeStatus onStart() override
     {
-    // provide an implementation
-    return BT::NodeStatus::RUNNING;
+        RCLCPP_INFO(node_ptr_->get_logger(), "onStart: RUNNING");
+        return BT::NodeStatus::RUNNING;
     }
 
     void onHalted() override
     {
-    // provide an implementation
-    // You might want to stop the gripper action here
-    auto message = std_msgs::msg::Int8();
-    message.data = 0; // Stop the gripper
-    gripper_command_publisher_->publish(message);
+        // Stop the gripper
+        auto message = std_msgs::msg::Int8();
+        message.data = 0;
+        gripper_command_publisher_->publish(message);
+        RCLCPP_INFO(node_ptr_->get_logger(), "onHalted: Command sent to stop the gripper");
     }
 };
 
 // the ir checks for the object and if the object is near if not near returns failure
+
 class ObjectNear : public BT::ConditionNode
 {
 public:
@@ -265,14 +325,25 @@ private:
     {
         // Update the object's distance
         object_distance_ = msg->data;
+        RCLCPP_INFO(node_ptr_->get_logger(), "Object distance updated: %f", object_distance_);
     }
 
     BT::NodeStatus tick() override
     {
         // Check if the object is near (within 1 meter)
-        return object_distance_ <= 0.12 ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
+        if (object_distance_ <= 0.12)
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Tick: SUCCESS, Object is near");
+            return BT::NodeStatus::SUCCESS;
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Tick: FAILURE, Object is not near");
+            return BT::NodeStatus::FAILURE;
+        }
     }
 };
+
 
 class ApproachObject : public BT::StatefulActionNode
 {
@@ -294,24 +365,27 @@ private:
         cmd_vel.linear.x = 0.5; // Replace with your actual speed
         cmd_vel_publisher_->publish(cmd_vel);
 
+        RCLCPP_INFO(node_ptr_->get_logger(), "onRunning: Command sent to move forward");
         return BT::NodeStatus::RUNNING;
     }
+
     BT::NodeStatus onStart() override
     {
-    // provide an implementation
-    return BT::NodeStatus::RUNNING;
+        RCLCPP_INFO(node_ptr_->get_logger(), "onStart: RUNNING");
+        return BT::NodeStatus::RUNNING;
     }
 
     void onHalted() override
     {
-    // provide an implementation
-    // You might want to stop the robot here
-    geometry_msgs::msg::Twist cmd_vel;
-    cmd_vel.linear.x = 0.0; // Stop the robot
-    cmd_vel_publisher_->publish(cmd_vel);
-    }
+        // Stop the robot
+        geometry_msgs::msg::Twist cmd_vel;
+        cmd_vel.linear.x = 0.0; // Stop the robot
+        cmd_vel_publisher_->publish(cmd_vel);
 
+        RCLCPP_INFO(node_ptr_->get_logger(), "onHalted: Command sent to stop the robot");
+    }
 };
+
 
 class GripperClose : public BT::ConditionNode
 {
@@ -332,11 +406,28 @@ private:
     {
         // Update the gripper's state
         gripper_closed_ = msg->data;
+        if (gripper_closed_)
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Gripper is closed");
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Gripper is open");
+        }
     }
 
     BT::NodeStatus tick() override
     {
-        return gripper_closed_ ? BT::NodeStatus::FAILURE : BT::NodeStatus::SUCCESS;
+        if (gripper_closed_)
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Tick: FAILURE, Gripper is closed");
+            return BT::NodeStatus::FAILURE;
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Tick: SUCCESS, Gripper is open");
+            return BT::NodeStatus::SUCCESS;
+        }
     }
 };
 
@@ -361,38 +452,51 @@ private:
     {
         // Update the gripper's state
         gripper_closed_ = msg->data;
+        if (gripper_closed_)
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Gripper is closed");
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Gripper is open");
+        }
     }
+
     BT::NodeStatus onRunning() override
     {
         if (!gripper_closed_)
         {
+            RCLCPP_INFO(node_ptr_->get_logger(), "onRunning: SUCCESS");
             return BT::NodeStatus::SUCCESS;
         }
         else
         {
-            // Command the gripper to open
+            // Command the gripper to close
             auto message = std_msgs::msg::Int8();
             message.data = 0;
             gripper_command_publisher_->publish(message);
+            RCLCPP_INFO(node_ptr_->get_logger(), "onRunning: Command sent to close the gripper");
 
             return BT::NodeStatus::RUNNING;
         }
     }
+
     BT::NodeStatus onStart() override
     {
-    // provide an implementation
-    return BT::NodeStatus::RUNNING;
+        RCLCPP_INFO(node_ptr_->get_logger(), "onStart: RUNNING");
+        return BT::NodeStatus::RUNNING;
     }
 
     void onHalted() override
     {
-    // provide an implementation
-    // You might want to stop the gripper action here
-    auto message = std_msgs::msg::Int8();
-    message.data = 0; // Stop the gripper
-    gripper_command_publisher_->publish(message);
+        // Stop the gripper
+        auto message = std_msgs::msg::Int8();
+        message.data = 0; // Stop the gripper
+        gripper_command_publisher_->publish(message);
+        RCLCPP_INFO(node_ptr_->get_logger(), "onHalted: Command sent to stop the gripper");
     }
 };
+
 
 class CornerAvailable : public BT::ConditionNode
 {
@@ -413,13 +517,31 @@ private:
     {
         // Update the corner's availability
         corner_available_ = msg->data;
+        if (corner_available_)
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Corner is available");
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Corner is not available");
+        }
     }
 
     BT::NodeStatus tick() override
     {
-        return corner_available_ ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
+        if (corner_available_)
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Tick: SUCCESS, Corner is available");
+            return BT::NodeStatus::SUCCESS;
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Tick: FAILURE, Corner is not available");
+            return BT::NodeStatus::FAILURE;
+        }
     }
 };
+
 
 class FindCorner : public BT::StatefulActionNode
 {
@@ -427,8 +549,8 @@ public:
     FindCorner(const std::string &name, const BT::NodeConfiguration &config, rclcpp::Node::SharedPtr node_ptr)
         : BT::StatefulActionNode(name, config), node_ptr_(node_ptr)
     {
-        wall_following_command_publisher_ = node_ptr_->create_publisher < std_msgs::msg::Int8>("/corner_detection", 10);
-        corner_available_subscriber_ = node_ptr->create_subscription<std_msgs::msg::Bool>(
+        wall_following_command_publisher_ = node_ptr_->create_publisher<std_msgs::msg::Int8>("/corner_detection", 10);
+        corner_available_subscriber_ = node_ptr_->create_subscription<std_msgs::msg::Bool>(
             "/corner_available", 10, std::bind(&FindCorner::cornerAvailableCallback, this, std::placeholders::_1));
     }
 
@@ -442,38 +564,49 @@ private:
     {
         // Update the corner's availability
         corner_available_ = msg->data;
+        if (corner_available_)
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Corner is available");
+        }
+        else
+        {
+            RCLCPP_INFO(node_ptr_->get_logger(), "Corner is not available");
+        }
     }
 
     BT::NodeStatus onRunning() override
     {
         if (corner_available_)
         {
+            RCLCPP_INFO(node_ptr_->get_logger(), "onRunning: SUCCESS, Corner is available");
             return BT::NodeStatus::SUCCESS;
         }
         else
         {
+            // Command the robot to start the wall following algorithm
             auto message = std_msgs::msg::Int8();
             message.data = 1;
             wall_following_command_publisher_->publish(message);
+            RCLCPP_INFO(node_ptr_->get_logger(), "onRunning: Command sent to start the wall following algorithm");
+
             return BT::NodeStatus::RUNNING;
         }
-        // Command the robot to start the wall following algorithm
     }
+
     BT::NodeStatus onStart() override
     {
-    // provide an implementation
-    return BT::NodeStatus::RUNNING;
+        RCLCPP_INFO(node_ptr_->get_logger(), "onStart: RUNNING");
+        return BT::NodeStatus::RUNNING;
     }
 
     void onHalted() override
     {
-    // provide an implementation
-    // You might want to stop the wall following algorithm here
-    auto message = std_msgs::msg::Int8();
-    message.data = 0; // Stop the wall following algorithm
-    wall_following_command_publisher_->publish(message);
+        // Stop the wall following algorithm
+        auto message = std_msgs::msg::Int8();
+        message.data = 0; // Stop the wall following algorithm
+        wall_following_command_publisher_->publish(message);
+        RCLCPP_INFO(node_ptr_->get_logger(), "onHalted: Command sent to stop the wall following algorithm");
     }
-
 };
 
 // class ApproachCorner : public BT::StatefulActionNode

@@ -19,7 +19,7 @@ class PoseProvider(Node):
         # self.sub_pose_provider = self.create_subscription(Int8,'/pose_provider',self.pose_provider)
         timer_period = 5  # seconds
         self.timer = self.create_timer(timer_period, self.pose_provider)
-        self.pub_marker_available = self.create_publisher(Bool,'/marker_available',10)
+        self.pub_marker_available = self.create_publisher(Bool,'/object_available',10)
         self.pub_corner_available = self.create_publisher(Bool,'/corner_available',10)
         self.pub_object_pose = self.create_publisher(Pose,'/object_pose',10)
         self.pub_corner_pose = self.create_publisher(Pose,'/corner_pose',10)

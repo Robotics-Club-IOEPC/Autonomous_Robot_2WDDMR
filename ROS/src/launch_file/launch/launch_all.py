@@ -24,7 +24,7 @@ def generate_launch_description():
         {"angle_compensate": True},
         {"scan_mode": "Sensitivity"}
     ]
-)
+    )
     broadcaster_node = Node(
         package="broadcaster",
         executable="broadcast"

@@ -1,0 +1,28 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/pose_to_nav2/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/path_planning/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/object_tracking/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/launch_file/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/laser_sensor_value/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/joint_states_publisher_custom/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/init_pose_publisher/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/broadcaster/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/lib/python3.10/site-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/pose_to_nav2/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/path_planning/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/object_tracking/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/launch_file/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/laser_sensor_value/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/joint_states_publisher_custom/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/init_pose_publisher/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/broadcaster/lib/python3.10/site-packages",
+        "/home/sudipnext/Yantra-Autonomus-Industry/ROS/install/arduino_bridge/lib/python3.10/site-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ]
+}
