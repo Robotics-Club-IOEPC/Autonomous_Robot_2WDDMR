@@ -1,21 +1,21 @@
 import rclpy
 from rclpy.node import Node
 # from std_msgs.msg import Float64
-from sensor_msgs.msg import LaserScan
+# from sensor_msgs.msg import LaserScan
 from visualization_msgs.msg import Marker
 from geometry_msgs.msg import Pose
 from std_msgs.msg import Bool
 
 
-class PoseProvider():
+class PoseProvider(Node):
     
     def __init__(self):
         super().__init__('find_pose')
         
         self.get_logger().info('Looking for Object and corner.')
         
-        self.sub_object = self.create_subscription(Marker,"/object_3d_marker",self.object_pose)
-        self.sub_corner = self.create_subscription(Marker,"/corner_3d_marker",self.corner_pose)
+        self.sub_object = self.create_subscription(Marker,"/object_3d_marker",self.object_pose,rclpy.qos.QoSPresetProfiles.SENSOR_DATA.value)
+        self.sub_corner = self.create_subscription(Marker,"/corner_3d_marker",self.corner_pose,rclpy.qos.QoSPresetProfiles.SENSOR_DATA.value)
         # self.sub_pose_provider = self.create_subscription(Int8,'/pose_provider',self.pose_provider)
         timer_period = 5  # seconds
         self.timer = self.create_timer(timer_period, self.pose_provider)
