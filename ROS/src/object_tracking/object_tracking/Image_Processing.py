@@ -126,7 +126,7 @@ def no_op(x):
     pass
 
 
-def object_detection(working_image,image,tuning_params,thresh_min, thresh_max,sz_min,sz_max):
+def object_detection(working_image,image,thresh_min, thresh_max,sz_min,sz_max):
     working_image_1    = cv.inRange(working_image, thresh_min, thresh_max)
     # Dilate and Erode
     working_image_1 = cv.dilate(working_image_1, None, iterations=2)
@@ -166,14 +166,15 @@ def object_detection(working_image,image,tuning_params,thresh_min, thresh_max,sz
     # cv.imshow('working_image',working_image)
     canny = cv.Canny(working_image_1,100,150)
     contours, hierarchies  = cv.findContours(canny, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE)
-    size_min_px = sz_min*working_image_1.shape[1]*working_image_1.shape[0]/100.0
-    size_max_px = sz_max*working_image_1.shape[1]*working_image_1.shape[0]/100.0
+    size_min_px = sz_min*100
+    size_max_px = sz_max*1000000
     # cv.imshow("Canny",canny)
     cnt = []
     area = [None]*len(contours)
     for i in range(len(contours)):
         area[i] = cv.contourArea(contours[i])
         if area[i] > size_min_px and area[i] < size_max_px:
+            print(area[i])
             cnt.append(contours[i])
     keypoints = [None]*len(cnt)
     for i in range(len(cnt)):    
