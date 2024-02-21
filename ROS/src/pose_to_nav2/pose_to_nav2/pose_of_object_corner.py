@@ -101,3 +101,14 @@ class PoseProvider():
                 raise KeyError("Selected object not found in corner_dict.")
         except KeyError as e:
             self.get_logger().error(str(e))
+            
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = PoseProvider()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
