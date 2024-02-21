@@ -9,6 +9,7 @@ from nav_msgs.msg import Odometry
 # from geometry_msgs import Vector3Stamped
 from geometry_msgs.msg import Twist , Quaternion
 # from tf2_ros import TransformBroadcaster
+from std_msgs.msg import Bool, Int8, Float32
 
 # global arduino 
 # arduino = serial.Serial('/dev/ttyACM0',9600)
@@ -37,6 +38,9 @@ class OdometryPublisher(Node):
         # self.wheel_speed  = self.create_subscription(Vector3Stamped,"/speed",self.publish_odometry, 10)
         self.publisher_ = self.create_publisher(Odometry, 'odometry', 10)
         self.cmd_vel = self.create_subscription(Twist,"/cmd_vel",self.callback_cmd_vel,10)
+        self.pub_gripper_state = self.create_publisher(Bool, '/gripper_state', 10)      #to read gripper state from arduino and publish
+        self.sub_gripper_command = self.create_subscription(Int8,"/gripper_cmd",self.gripper_command,10)    #to send command for gripper to arduino
+        self.pub_ir_scan = self.create_publisher(Float32, '/ir_scan', 10)
         timer_period = 0.010  # seconds
         self.timer = self.create_timer(timer_period, self.publish_odometry)
         self.wheel_sepration = 0.35
@@ -73,6 +77,11 @@ class OdometryPublisher(Node):
 
     #     return q
 
+    def gripper_command(self,data:Int8):    #sending gripper command to arduino
+        if(data.data == 1):
+            self.send_command('G',1)
+        if(data.data == 0):
+            self.send_command('G',0)
 
     def callback_cmd_vel(self, data : Twist):
         demandx = data.linear.x
@@ -85,7 +94,7 @@ class OdometryPublisher(Node):
         self.arduino.write(command_str.encode()) 
     
         
-    def publish_odometry(self):
+    def publish_odometry(self):     #this function is for publishing the state comming from arduino which will run in every 0.010 seconds
         v_left = 0
         v_right = 0
         try:
@@ -98,13 +107,15 @@ class OdometryPublisher(Node):
                 values = line.split(',')
 
                 # Check if there are enough values
-                if len(values) == 2:
-                    v_left, v_right = values
+                if len(values) == 3:
+                    v_left, v_right, gripper_state,ir_scan = values
                     # Check if the values are not empty before attempting conversion
-                    if v_left and v_right:
+                    if v_left and v_right and gripper_state and ir_scan:
                         try:
                             v_left = float(v_left)
                             v_right = float(v_right)
+                            gripper_state = bool(gripper_state)
+                            ir_scan = float(ir_scan)
                             # Now v_left_float and v_right_float contain the float values
                         except ValueError:
                             print("Error: Unable to convert values to float")
@@ -122,6 +133,12 @@ class OdometryPublisher(Node):
         # v_right = data.vector.y
         # v_left = float(v_l)
         # v_right = float(v_r)
+        gripper = Bool()
+        gripper.data = gripper_state
+        self.pub_gripper_state.publish(gripper_state)   #publishing state of gripper from arduino
+        ir_distance = Float32()
+        ir_distance.data = ir_scan
+        self.pub_ir_scan.publish(ir_distance)
         v_rx = ( v_right + v_left ) /2
         # v_ry = 0 # we have a non-holonomic constraint (for a holonomic robot, this is non-zero)
         omega = ( v_right - v_left ) / self.wheel_sepration  # d denotes the distance between both wheels (track)
