@@ -5,32 +5,38 @@ detect_object:
     x_max: 100
     y_min: 15
     y_max: 100
-    sz_min: 0
-    sz_max: 100
-    h_min_0: 0
-    h_max_0: 180
-    s_min_0: 20
-    s_max_0: 255
-    v_min_0: 5
+    h_min_0: 53
+    h_max_0: 77
+    s_min_0: 38
+    s_max_0: 164
+    v_min_0: 38
     v_max_0: 255
+    sz_min_0: 0
+    sz_max_0: 100
     h_min_1: 0
     h_max_1: 180
     s_min_1: 20
     s_max_1: 255
     v_min_1: 5
     v_max_1: 255
+    sz_min_1: 0
+    sz_max_1: 100
     h_min_2: 0
     h_max_2: 180
     s_min_2: 20
     s_max_2: 255
     v_min_2: 5
     v_max_2: 255
+    sz_min_2: 0
+    sz_max_2: 100
     h_min_3: 0
     h_max_3: 180
     s_min_3: 20
     s_max_3: 255
     v_min_3: 5
     v_max_3: 255
+    sz_min_3: 0
+    sz_max_3: 100
     
 
 detect_ball_3d:
