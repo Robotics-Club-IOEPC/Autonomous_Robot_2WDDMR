@@ -167,7 +167,7 @@ def object_detection(working_image,image,thresh_min, thresh_max,sz_min,sz_max):
     canny = cv.Canny(working_image_1,100,150)
     contours, hierarchies  = cv.findContours(canny, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE)
     size_min_px = sz_min*100
-    size_max_px = sz_max*1000000
+    size_max_px = sz_max*10000
     # cv.imshow("Canny",canny)
     cnt = []
     area = [None]*len(contours)
