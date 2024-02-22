@@ -90,9 +90,6 @@ public:
     {
         // gets the camera data
         rotate_publisher_ = node_ptr_->create_publisher<std_msgs::msg::Int8>("/rotate_bot", 10);
-        auto message = std_msgs::msg::Int8();
-        message.data = 1;
-        rotate_publisher_->publish(message);
 
         object_subscriber_ = node_ptr_->create_subscription<std_msgs::msg::Bool>(
             "/object_available", 10, std::bind(&FindObject::objectCallback, this, std::placeholders::_1));
@@ -138,8 +135,11 @@ private:
         }
         else
         {
+            auto message = std_msgs::msg::Int8();
+            message.data = 1;
+            rotate_publisher_->publish(message);
             RCLCPP_INFO(node_ptr_->get_logger(), "onRunning: FAILURE");
-            return BT::NodeStatus::FAILURE;
+            return BT::NodeStatus::RUNNING;
         }
     }
 };
