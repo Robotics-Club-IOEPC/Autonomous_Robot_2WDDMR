@@ -17,7 +17,7 @@ class PoseProvider(Node):
         self.sub_object = self.create_subscription(Marker,"/object_3d_marker",self.object_pose,rclpy.qos.QoSPresetProfiles.SENSOR_DATA.value)
         self.sub_corner = self.create_subscription(Marker,"/corner_3d_marker",self.corner_pose,rclpy.qos.QoSPresetProfiles.SENSOR_DATA.value)
         # self.sub_pose_provider = self.create_subscription(Int8,'/pose_provider',self.pose_provider)
-        timer_period = 5  # seconds
+        timer_period = 1  # seconds
         self.timer = self.create_timer(timer_period, self.pose_provider)
         self.pub_marker_available = self.create_publisher(Bool,'/object_available',10)
         self.pub_corner_available = self.create_publisher(Bool,'/corner_available',10)

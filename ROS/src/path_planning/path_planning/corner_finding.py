@@ -12,7 +12,7 @@ class FindCorner(Node):
         super().__init__('find_corner')
         
         self.get_logger().info('Looking for Corner.')
-        self.corner_sub = self.create_subscription(Int8,"/find_corner",self.find_corner)
+        self.corner_sub = self.create_subscription(Int8,"/corner_detection",self.find_corner)
         self.cmd_pub = self.create_publisher(Twist,"/cmd_vel",10)
         self.regions_ = {
             "front": 0,
