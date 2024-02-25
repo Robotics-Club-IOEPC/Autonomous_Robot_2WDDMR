@@ -7,14 +7,33 @@
 #include<PID_v1.h>
 // #include <geometry_msgs/Vector3Stamped.h>
 // #include <ros/time.h>
-
+#include <SharpIR.h>
+#define sensor A0
+// Define model and input pin:
+#define IRPin A1
+#define model 430
+// Create variable to store the distance:
+float ir_scan;
+/* Model :
+GP2Y0A02YK0F --> 20150
+GP2Y0A21YK0F --> 1080
+GP2Y0A710K0F --> 100500
+GP2YA41SK0F --> 430
+*/
+// Create a new instance of the SharpIR class:
+SharpIR mySensor = SharpIR(IRPin, model);
 
 // ros::NodeHandle  nh;
 
 #define LOOPTIME 10
+#define limit_open 51
+#define limit_close 53
+#define gripper_open 6
+#define gripper_close0 7
+#define gripper_close1 40
 
-Motor right(11,14,2,20,21);
-Motor left(9,15,16,18,19);
+Motor right(4,11,9,40,38);
+Motor left(3,10,8,34,32);
 
 volatile long encoder0Pos = 0;    // encoder 1
 volatile long encoder1Pos = 0;    // encoder 2
@@ -46,6 +65,7 @@ float encoder1Error;
 float encoder0Prev;
 float encoder1Prev;
 
+
 void cmd_vel_cb( float x, float z){
   demandx = x;
   demandz = z;
@@ -67,9 +87,14 @@ void setup() {
   // pinMode(A1, OUTPUT);
   // pinMode(2, OUTPUT);
   // pinMode(3, OUTPUT);
+  pinMode(limit_open,INPUT_PULLUP);
+  pinMode(limit_close,INPUT_PULLUP);
+  pinMode(gripper_open,OUTPUT);
+  pinMode(gripper_close0,OUTPUT);
+  pinMode(gripper_close1,OUTPUT);
 
-  // digitalWrite(2, HIGH);
-  // digitalWrite(3, HIGH);
+  digitalWrite(gripper_open, HIGH);
+  digitalWrite(gripper_close, HIGH);
   
   // digitalWrite(A0, HIGH);
   // digitalWrite(A1, HIGH);
@@ -86,6 +111,7 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(left.en_b), change_left_b, CHANGE);
   attachInterrupt(digitalPinToInterrupt(right.en_a), change_right_a, CHANGE);
   attachInterrupt(digitalPinToInterrupt(right.en_b), change_right_b, CHANGE);
+  delay(20000);
 }
 
 void loop() {
@@ -99,6 +125,25 @@ void loop() {
     } else if (command == 'Z') {
       demandz =  Serial.parseFloat();   // Set right motor speed using PWM
       // Serial.println(demandz);
+    }else if (command == 'G') {
+      int Gripper =  Serial.parseInt();   // Set right motor speed using PWM
+      // Serial.println(demandz);
+      if(Gripper == '1'){
+      while(digitalRead(limit_open)){
+        digitalWrite(gripper_open,LOW);
+        digitalWrite(gripper_close,HIGH);
+      }
+      digitalWrite(gripper_open,HIGH);
+      digitalWrite(gripper_close,HIGH);
+    }
+    if(Gripper == '0'){
+      while(digitalRead(limit_close0) && digitalRead(limit_close1)){
+        digitalWrite(gripper_open,HIGH);
+        digitalWrite(gripper_close,LOW);
+      }
+      digitalWrite(gripper_open,HIGH);
+      digitalWrite(gripper_close,HIGH);
+    }
     }
   }
   // Serial.print("X: ");
@@ -111,6 +156,11 @@ void loop() {
 
     demand_speed_left = demandx - (demandz*0.1075);
     demand_speed_right = demandx + (demandz*0.1075);
+    // Serial.print("left");
+    // Serial.println(demand_speed_left);
+    // Serial.print("right");
+    // Serial.println(demand_speed_right);
+    
   
     /*PID controller for speed control
       Base speed being 1 ms and the demand_speed variables controlling it at fractions of the base.
@@ -138,8 +188,13 @@ void loop() {
     // Serial.print("left_output: ");
     // Serial.println(left_output);
     left.rotate(left_output);
+    // Serial.print("left_output: ");
+    // Serial.println(left_output);
     rightPID.Compute();
     right.rotate(right_output);
+    ir_scan = mySensor.distance();
+    // Serial.print("right_output: ");
+    // Serial.println(right_output);
 //    Serial.print(encoder0Pos);
 //    Serial.print(",");
 //    Serial.println(encoder1Pos);
@@ -157,9 +212,21 @@ void publishSpeed(double time) {
   // speed_msg.vector.z = time/1000;         //looptime, should be the same as specified in LOOPTIME (in s)
   // speed_pub.publish(&speed_msg);
 //  nh.loginfo("Publishing odometry");
-  // Serial.print(speed_act_left);
-  // Serial.print(",");
-  // Serial.println(speed_act_right);
+  Serial.print(speed_act_left);
+  Serial.print(",");
+  Serial.println(speed_act_right);
+  bool gripper_state;
+  if(digitalRead(limit_close_0 || limit_close_1)){
+    gripper_state = true;
+  }
+  else{
+    gripper_state = false;
+  }
+  Serial.print(",");
+  Serial.println(gripper_state);
+  Serial.print(",");
+  Serial.println(ir_scan);
+  int gas_value = analogRead(sensor);
 }
 
 

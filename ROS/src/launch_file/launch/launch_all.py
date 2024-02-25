@@ -73,11 +73,11 @@ def generate_launch_description():
 
     return LaunchDescription([
         arduino_bridge_node,
+        broadcaster_node,
         TimerAction(
             period=5.0,  # Delay in seconds before launching the node
             actions=[
                 rplidar_node,
-                broadcaster_node,
                 cartographer_first,
                 cartographer_second    
             ]
