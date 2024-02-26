@@ -78,7 +78,7 @@ def generate_launch_description():
         TimerAction(
             period=25.0,  # Delay in seconds before launching the node
             actions=[
-                broadcaster_node,
+                # broadcaster_node,
                 rplidar_node,
                 # cartographer_first,
                 # cartographer_second
