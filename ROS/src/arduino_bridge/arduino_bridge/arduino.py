@@ -148,7 +148,7 @@ class OdometryPublisher(Node):
         # R = (self.wheel_sepration/2)*((v_left+v_right)/(v_right-v_left))
         wheel_speed = Twist()
         wheel_speed.linear.x = v_rx
-        wheel_speed.linear.y = 0
+        wheel_speed.linear.y = 0.0
         self.pub_wheel_speed.publish(wheel_speed)
         
         
