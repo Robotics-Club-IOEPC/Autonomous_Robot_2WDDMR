@@ -7,7 +7,6 @@ class JointStatePublisher(Node):
     def __init__(self):
         super().__init__('joint_state_publisher')
         self.publisher_ = self.create_publisher(JointState, 'joint_states', 10)
-        self.cmd_vel = Twist()
         self.subscription = self.create_subscription(
             Twist,
             'wheel_speed',
@@ -17,13 +16,9 @@ class JointStatePublisher(Node):
         self.joint_state = JointState()
 
     def cmd_vel_callback(self, msg):
-        self.cmd_vel = msg
-
-    def update(self, event):
-        #right wheel
-        linear_x = self.cmd_vel.linear.x
-        #left wheel
-        linear_y = self.cmd_vel.linear.y
+        # Update joint states based on received cmd_vel
+        self.joint_state.velocity = [self.map_encoder_to_joint(msg.linear.x), self.map_encoder_to_joint(msg.linear.y)]
+        self.publisher_.publish(self.joint_state)
 
     def map_encoder_to_joint(self, encoder_value):
         #converting velocity m/s to radians -pi to pi

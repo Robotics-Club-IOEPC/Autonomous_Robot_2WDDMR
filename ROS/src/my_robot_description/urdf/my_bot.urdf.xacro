@@ -45,6 +45,7 @@
     </xacro:macro>
 
     <link name="base_footprint" />
+    <link name="odom"/>
 
     <link name="base_link">
         <visual>
@@ -63,7 +64,7 @@
         <xacro:box_inertia m="${mass_box}" l="${2*base_length}" w="${2*base_width}" h="${2*base_height}"
             xyz="0 0 0" rpy="0 0 0" />
     </link>
-    <link name="top_lidar">
+    <link name="laser">
         <visual>
             <geometry>
                 <cylinder radius="0.1" length="${lidar_height}" />
@@ -118,15 +119,19 @@
         </collision>
         <xacro:spherical_inertia m="${mass_wheel}" r="0.05" xyz="0 0 0" rpy="0 0 0" />
     </link>
-
+    <joint name="odom_base_joint" type="fixed">
+        <parent link="odom" />
+        <child link="base_footprint" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </joint>
     <joint name="base_joint" type="fixed">
         <parent link="base_footprint" />
         <child link="base_link" />
         <origin xyz="0 0 0.1" rpy="0 0 0" />
     </joint>
-    <joint name="base_top_lidar_joint" type="fixed">
+    <joint name="base_laser_joint" type="fixed">
         <parent link="base_link" />
-        <child link="top_lidar" />
+        <child link="laser" />
         <origin xyz="0 0 ${base_height+(lidar_height/2.0)}" rpy="0 0 0" />
         <axis xyz="0 0 1" />
     </joint>

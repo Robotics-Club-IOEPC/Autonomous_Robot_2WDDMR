@@ -36,7 +36,7 @@ class OdometryPublisher(Node):
     def __init__(self):
         super().__init__('odometry_publisher')
         # self.wheel_speed  = self.create_subscription(Vector3Stamped,"/speed",self.publish_odometry, 10)
-        self.publisher_ = self.create_publisher(Odometry, 'odometry', 10)
+        self.publisher_ = self.create_publisher(Odometry, '/odom', 10)
         self.cmd_vel = self.create_subscription(Twist,"/cmd_vel",self.callback_cmd_vel,10)
         self.pub_gripper_state = self.create_publisher(Bool, '/gripper_state', 10)      #to read gripper state from arduino and publish
         self.sub_gripper_command = self.create_subscription(Int8,"/gripper_cmd",self.gripper_command,10)    #to send command for gripper to arduino

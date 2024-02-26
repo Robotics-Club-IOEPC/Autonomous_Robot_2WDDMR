@@ -55,7 +55,7 @@ class FramePublisher(Node):
         # callback function on each message
         self.subscription = self.create_subscription(
             Odometry,
-            'odometry',
+            '/odom',
             self.odometry,
             1)
         self.subscription  # prevent unused variable warning
