@@ -12,7 +12,6 @@ class JointStatePublisher(Node):
             'wheel_speed',
             self.cmd_vel_callback,
             10)
-        self.subscription  # prevent unused variable warning
         self.joint_state = JointState()
 
     def cmd_vel_callback(self, msg):
