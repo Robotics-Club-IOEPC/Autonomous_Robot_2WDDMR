@@ -28,14 +28,15 @@ class JointStatePublisher(Node):
         self.joint_state.position = [pos + vel * dt for pos, vel in zip(self.joint_state.position, velocities)]  # Update position
         self.joint_state.header.stamp = current_time.to_msg()  # Add a timestamp
 
-        print(f"Received cmd_vel: {msg}")  # Debugging print statement
-        print(f"Publishing joint_state: {self.joint_state}")  # Debugging print statement
+        # print(f"Received cmd_vel: {msg}")  # Debugging print statement
+        # print(f"Publishing joint_state: {self.joint_state}")  # Debugging print statement
         self.publisher_.publish(self.joint_state)
 
     def map_encoder_to_joint(self, encoder_value):
         # Converting velocity m/s to radians -pi to pi
         joint_state = encoder_value * 3.14
         joint_state = (joint_state + 3.14) % (2 * 3.14) - 3.14
+        print(joint_state)
         return joint_state
 
 def main(args=None):
