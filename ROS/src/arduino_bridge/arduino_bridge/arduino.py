@@ -41,6 +41,7 @@ class OdometryPublisher(Node):
         self.pub_gripper_state = self.create_publisher(Bool, '/gripper_state', 10)      #to read gripper state from arduino and publish
         self.sub_gripper_command = self.create_subscription(Int8,"/gripper_cmd",self.gripper_command,10)    #to send command for gripper to arduino
         self.pub_ir_scan = self.create_publisher(Float32, '/ir_scan', 10)
+        self.pub_wheel_speed = self.create_publisher(Twist, '/wheel_speed', 10)
         timer_period = 0.010  # seconds
         self.timer = self.create_timer(timer_period, self.publish_odometry)
         self.wheel_sepration = 0.35
@@ -145,6 +146,11 @@ class OdometryPublisher(Node):
         # v_ry = 0 # we have a non-holonomic constraint (for a holonomic robot, this is non-zero)
         omega = ( v_right - v_left ) / self.wheel_sepration  # d denotes the distance between both wheels (track)
         # R = (self.wheel_sepration/2)*((v_left+v_right)/(v_right-v_left))
+        wheel_speed = Twist()
+        wheel_speed.linear.x = v_rx
+        wheel_speed.linear.y = 0
+        self.pub_wheel_speed.publish(wheel_speed)
+        
         
         # ICC = [self.x- R * sin(self.theta), self.y + R * cos(self.theta)]
         dt = 0.01
