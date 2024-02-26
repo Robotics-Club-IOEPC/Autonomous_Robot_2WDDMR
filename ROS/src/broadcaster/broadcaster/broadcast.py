@@ -66,7 +66,7 @@ class FramePublisher(Node):
         # Read message content and assign it to
         # corresponding tf variables
         t.header.stamp = self.get_clock().now().to_msg()
-        t.header.frame_id = 'world'
+        t.header.frame_id = 'odom'
         t.child_frame_id = 'base_link'
 
         # Turtle only exists in 2D, thus we get x and y translation
