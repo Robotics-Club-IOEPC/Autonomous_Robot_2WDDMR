@@ -31,13 +31,14 @@ class JointStatePublisher(Node):
 
     def update_joint_state(self, index, wheel_speed):
         current_time = self.get_clock().now()
-        dt = (current_time - self.last_time).nanoseconds / 1e9  # Time elapsed since last message in seconds
-        self.last_time = current_time
+        # dt = (current_time - self.last_time).nanoseconds / 1e9  # Time elapsed since last message in seconds
+        # self.last_time = current_time
 
         # Update joint states based on received wheel speed
-        velocity = self.map_encoder_to_joint(wheel_speed)
-        self.joint_state.velocity[index] = velocity
-        self.joint_state.position[index] += velocity * dt  # Update position
+        # velocity = self.map_encoder_to_joint(wheel_speed)
+        self.joint_state.velocity[index] = wheel_speed
+        
+        self.joint_state.position[index] += (wheel_speed/0.08) * 0.01  # Update position
         self.joint_state.header.stamp = current_time.to_msg()  # Add a timestamp
 
         print(f"Publishing joint_state: {self.joint_state}")  # Debugging print statement
