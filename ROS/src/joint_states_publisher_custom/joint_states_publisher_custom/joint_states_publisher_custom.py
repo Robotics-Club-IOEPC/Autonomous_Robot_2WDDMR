@@ -1,34 +1,45 @@
 import rclpy
 from rclpy.node import Node
-from geometry_msgs.msg import Twist
 from sensor_msgs.msg import JointState
+from geometry_msgs.msg import Twist
 
 class JointStatePublisher(Node):
     def __init__(self):
         super().__init__('joint_state_publisher')
         self.publisher_ = self.create_publisher(JointState, 'joint_states', 10)
-        self.subscription = self.create_subscription(
+        self.subscription_left = self.create_subscription(
             Twist,
-            '/wheel_speed',
-            self.cmd_vel_callback,
+            '/left_wheel_speed',
+            self.left_wheel_callback,
+            10)
+        self.subscription_right = self.create_subscription(
+            Twist,
+            '/right_wheel_speed',
+            self.right_wheel_callback,
             10)
         self.joint_state = JointState()
         self.joint_state.name = ["base_left_wheel_joint", "base_right_wheel_joint"]
         self.joint_state.position = [0.0, 0.0]  # Initialize position
+        self.joint_state.velocity = [0.0, 0.0]  # Initialize velocity
         self.last_time = self.get_clock().now()
 
-    def cmd_vel_callback(self, msg):
+    def left_wheel_callback(self, msg):
+        self.update_joint_state(0, msg.linear.x)  # or msg.angular.z
+
+    def right_wheel_callback(self, msg):
+        self.update_joint_state(1, msg.linear.x)  # or msg.angular.z
+
+    def update_joint_state(self, index, wheel_speed):
         current_time = self.get_clock().now()
-        dt = (current_time - self.last_time).seconds  # Time elapsed since last message
+        dt = (current_time - self.last_time).nanoseconds / 1e9  # Time elapsed since last message in seconds
         self.last_time = current_time
 
-        # Update joint states based on received cmd_vel
-        velocities = [self.map_encoder_to_joint(msg.linear.x), self.map_encoder_to_joint(msg.linear.y)]
-        self.joint_state.velocity = velocities
-        self.joint_state.position = [pos + vel * dt for pos, vel in zip(self.joint_state.position, velocities)]  # Update position
+        # Update joint states based on received wheel speed
+        velocity = self.map_encoder_to_joint(wheel_speed)
+        self.joint_state.velocity[index] = velocity
+        self.joint_state.position[index] += velocity * dt  # Update position
         self.joint_state.header.stamp = current_time.to_msg()  # Add a timestamp
 
-        print(f"Received cmd_vel: {msg}")  # Debugging print statement
         print(f"Publishing joint_state: {self.joint_state}")  # Debugging print statement
         self.publisher_.publish(self.joint_state)
 
