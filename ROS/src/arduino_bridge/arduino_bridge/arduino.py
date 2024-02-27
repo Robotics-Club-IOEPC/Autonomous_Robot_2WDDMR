@@ -97,8 +97,8 @@ class OdometryPublisher(Node):
     
         
     def publish_odometry(self):     #this function is for publishing the state comming from arduino which will run in every 0.010 seconds
-        v_left = 0
-        v_right = 0
+        v_left = 0.0
+        v_right = 0.0
         gripper_state = bool(1)
         ir_scan = 0.0
         try:
