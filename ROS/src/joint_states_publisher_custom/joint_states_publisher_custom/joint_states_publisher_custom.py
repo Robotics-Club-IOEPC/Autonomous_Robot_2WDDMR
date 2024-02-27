@@ -2,20 +2,33 @@ import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
 from sensor_msgs.msg import JointState
+from nav_msgs.msg import Odometry
 
 class JointStatePublisher(Node):
     def __init__(self):
         super().__init__('joint_state_publisher')
         self.publisher_ = self.create_publisher(JointState, 'joint_states', 10)
-        self.subscription = self.create_subscription(
+        self.subscription_twist = self.create_subscription(
             Twist,
             '/wheel_speed',
             self.cmd_vel_callback,
             10)
+        self.subscription_odom = self.create_subscription(
+            Odometry,
+            '/odom',
+            self.odom_callback,
+            10)
+        
         self.joint_state = JointState()
-        self.joint_state.name = ["base_left_wheel_joint", "base_right_wheel_joint"]
-        self.joint_state.position = [0.0, 0.0]  # Initialize position
+        self.joint_state.name = ["odom_base_joint","base_left_wheel_joint", "base_right_wheel_joint"]
+        self.joint_state.position = [0.0, 0.0, 0.0]  # Initialize positions
         self.last_time = self.get_clock().now()
+        
+    def odom_callback(self, msg):
+        # Assuming Odometry message provides position information
+        self.joint_state.position[0] = msg.pose.pose.position.x
+        self.joint_state.position[1] = msg.pose.pose.position.y
+        self.joint_state.position[2] = msg.pose.pose.position.z
 
     def cmd_vel_callback(self, msg):
         current_time = self.get_clock().now()
@@ -36,7 +49,6 @@ class JointStatePublisher(Node):
         # Converting velocity m/s to radians -pi to pi
         joint_state = encoder_value * 3.14
         joint_state = (joint_state + 3.14) % (2 * 3.14) - 3.14
-        print(joint_state)
         return joint_state
 
 def main(args=None):

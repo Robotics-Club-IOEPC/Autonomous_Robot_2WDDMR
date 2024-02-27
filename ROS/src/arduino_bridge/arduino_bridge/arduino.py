@@ -115,6 +115,7 @@ class OdometryPublisher(Node):
                     # Check if the values are not empty before attempting conversion
                     if v_left and v_right and gripper_state and ir_scan:
                         try:
+                            print("values got")
                             v_left = float(v_left)
                             v_right = float(v_right)
                             gripper_state = bool(gripper_state)
