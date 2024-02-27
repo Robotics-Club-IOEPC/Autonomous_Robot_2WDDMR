@@ -110,12 +110,12 @@ class OdometryPublisher(Node):
                 values = line.split(',')
 
                 # Check if there are enough values
-                if len(values) == 3:
+                if len(values) == 4:
                     v_left, v_right, gripper_state,ir_scan = values
                     # Check if the values are not empty before attempting conversion
                     if v_left and v_right and gripper_state and ir_scan:
                         try:
-                            print("values got")
+                            # print("values got")
                             v_left = float(v_left)
                             v_right = float(v_right)
                             gripper_state = bool(gripper_state)
