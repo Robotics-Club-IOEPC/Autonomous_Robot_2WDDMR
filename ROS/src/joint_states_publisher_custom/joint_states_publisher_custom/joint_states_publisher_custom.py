@@ -39,8 +39,8 @@ class JointStatePublisher(Node):
         self.joint_state.velocity[index] = wheel_speed
         self.joint_state.velocity[index+2] = wheel_speed #same speed as front wheel speed
         
-        self.joint_state.position[index] += (wheel_speed/0.08) * 0.01  # Update position
-        self.joint_state.position[index+2] += (wheel_speed/0.08) * 0.01  # same position as front wheel
+        self.joint_state.position[index] += (wheel_speed/0.04) * 0.01  # Update position
+        self.joint_state.position[index+2] += (wheel_speed/0.04) * 0.01  # same position as front wheel
         self.joint_state.header.stamp = current_time.to_msg()  # Add a timestamp
 
         print(f"Publishing joint_state: {self.joint_state}")  # Debugging print statement
