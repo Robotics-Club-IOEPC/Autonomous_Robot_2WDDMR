@@ -86,31 +86,31 @@ class FramePublisher(Node):
 
         # Send the transformation
         self.tf_broadcaster.sendTransform(t)
-        t_1 = TransformStamped()
-        t_1.header.stamp = self.get_clock().now().to_msg()
-        t_1.header.frame_id = 'base_link'
-        t_1.child_frame_id = 'laser'
-        t_1.transform.translation.x = msg.pose.pose.position.x
-        t_1.transform.translation.y = msg.pose.pose.position.y
-        t_1.transform.translation.z = 0.0
-        t_1.transform.rotation.x = msg.pose.pose.orientation.x
-        t_1.transform.rotation.y = msg.pose.pose.orientation.y
-        t_1.transform.rotation.z = msg.pose.pose.orientation.z
-        t_1.transform.rotation.w = msg.pose.pose.orientation.w
-        self.tf_broadcaster_1.sendTransform(t_1)
+        # t_1 = TransformStamped()
+        # t_1.header.stamp = self.get_clock().now().to_msg()
+        # t_1.header.frame_id = 'base_link'
+        # t_1.child_frame_id = 'laser'
+        # t_1.transform.translation.x = msg.pose.pose.position.x
+        # t_1.transform.translation.y = msg.pose.pose.position.y
+        # t_1.transform.translation.z = 0.0
+        # t_1.transform.rotation.x = msg.pose.pose.orientation.x
+        # t_1.transform.rotation.y = msg.pose.pose.orientation.y
+        # t_1.transform.rotation.z = msg.pose.pose.orientation.z
+        # t_1.transform.rotation.w = msg.pose.pose.orientation.w
+        # self.tf_broadcaster_1.sendTransform(t_1)
         
-        t_2 = TransformStamped()
-        t_2.header.stamp = self.get_clock().now().to_msg()
-        t_2.header.frame_id = 'base_link'
-        t_2.child_frame_id = 'base_footprint'
-        t_2.transform.translation.x = msg.pose.pose.position.x
-        t_2.transform.translation.y = msg.pose.pose.position.y
-        t_2.transform.translation.z = 0.0
-        t_2.transform.rotation.x = msg.pose.pose.orientation.x
-        t_2.transform.rotation.y = msg.pose.pose.orientation.y
-        t_2.transform.rotation.z = msg.pose.pose.orientation.z
-        t_2.transform.rotation.w = msg.pose.pose.orientation.w
-        self.tf_broadcaster_2.sendTransform(t_2)
+        # t_2 = TransformStamped()
+        # t_2.header.stamp = self.get_clock().now().to_msg()
+        # t_2.header.frame_id = 'base_link'
+        # t_2.child_frame_id = 'base_footprint'
+        # t_2.transform.translation.x = msg.pose.pose.position.x
+        # t_2.transform.translation.y = msg.pose.pose.position.y
+        # t_2.transform.translation.z = 0.0
+        # t_2.transform.rotation.x = msg.pose.pose.orientation.x
+        # t_2.transform.rotation.y = msg.pose.pose.orientation.y
+        # t_2.transform.rotation.z = msg.pose.pose.orientation.z
+        # t_2.transform.rotation.w = msg.pose.pose.orientation.w
+        # self.tf_broadcaster_2.sendTransform(t_2)
         # t.header.frame_id = 'w'
         # t.child_frame_id = 'base_link'
         # self.tf_broadcaster.sendTransform(t)
