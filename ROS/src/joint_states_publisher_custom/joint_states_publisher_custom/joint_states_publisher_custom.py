@@ -18,9 +18,9 @@ class JointStatePublisher(Node):
             self.right_wheel_callback,
             10)
         self.joint_state = JointState()
-        self.joint_state.name = ["base_left_wheel_joint", "base_right_wheel_joint"]
-        self.joint_state.position = [0.0, 0.0]  # Initialize position
-        self.joint_state.velocity = [0.0, 0.0]  # Initialize velocity
+        self.joint_state.name = ["base_left_wheel_joint", "base_right_wheel_joint","base_back_left_wheel_joint","base_back_right_wheel_joint"]
+        self.joint_state.position = [0.0, 0.0, 0.0, 0.0]  # Initialize position
+        self.joint_state.velocity = [0.0, 0.0, 0.0, 0.0]  # Initialize velocity
         self.last_time = self.get_clock().now()
 
     def left_wheel_callback(self, msg):
@@ -37,18 +37,20 @@ class JointStatePublisher(Node):
         # Update joint states based on received wheel speed
         # velocity = self.map_encoder_to_joint(wheel_speed)
         self.joint_state.velocity[index] = wheel_speed
+        self.joint_state.velocity[index+2] = wheel_speed #same speed as front wheel speed
         
         self.joint_state.position[index] += (wheel_speed/0.08) * 0.01  # Update position
+        self.joint_state.position[index+2] += (wheel_speed/0.08) * 0.01  # same position as front wheel
         self.joint_state.header.stamp = current_time.to_msg()  # Add a timestamp
 
         print(f"Publishing joint_state: {self.joint_state}")  # Debugging print statement
         self.publisher_.publish(self.joint_state)
 
-    def map_encoder_to_joint(self, encoder_value):
-        # Converting velocity m/s to radians -pi to pi
-        joint_state = encoder_value * 3.14
-        joint_state = (joint_state + 3.14) % (2 * 3.14) - 3.14
-        return joint_state
+    # def map_encoder_to_joint(self, encoder_value):
+    #     # Converting velocity m/s to radians -pi to pi
+    #     joint_state = encoder_value * 3.14
+    #     joint_state = (joint_state + 3.14) % (2 * 3.14) - 3.14
+    #     return joint_state
 
 def main(args=None):
     rclpy.init(args=args)
