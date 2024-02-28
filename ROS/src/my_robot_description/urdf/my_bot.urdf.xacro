@@ -1,13 +1,13 @@
 <?xml version="1.0"?>
 <robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
-    <xacro:property name="base_length" value="0.6" />
+    <xacro:property name="base_length" value="0.4" />
     <xacro:property name="base_width" value="0.4" />
     <xacro:property name="base_height" value="0.2" />
-    <xacro:property name="lidar_height" value="0.05" />
+    <xacro:property name="lidar_height" value="0.08" />
     <xacro:property name="wheel_length" value="0.05" />
     <xacro:property name="wheel_radius" value="0.04" />
     <xacro:property name="mass_box" value="5.0" />
-    <xacro:property name="mass_wheel" value="1.0" />
+    <xacro:property name="mass_wheel" value="0.2" />
 
 
     <material name="blue">
@@ -102,7 +102,9 @@
     </xacro:macro>
     <xacro:wheel_link prefix="right" />
     <xacro:wheel_link prefix="left" />
-
+    <xacro:wheel_link prefix="back_left"/>
+    <xacro:wheel_link prefix="back_right"/>
+<!-- 
     <link name="caster_wheel_link">
         <visual>
             <geometry>
@@ -118,7 +120,7 @@
             <origin xyz="0 0 0" rpy="0 0 0" />
         </collision>
         <xacro:spherical_inertia m="${mass_wheel}" r="0.05" xyz="0 0 0" rpy="0 0 0" />
-    </link>
+    </link> -->
     <joint name="odom_base_joint" type="fixed">
         <parent link="odom" />
         <child link="base_footprint" />
@@ -148,12 +150,16 @@
         <origin xyz="${-base_length/4.0} 0.225 0" rpy="0 0 0" />
         <axis xyz="0 1 0" />
     </joint>
-
-    <joint name="base_caster_wheel_joint" type="fixed">
+    <joint name="base_back_left_wheel_joint" type="continuous">
         <parent link="base_link" />
-        <child link="caster_wheel_link" />
-        <origin xyz="${base_length/3.0} 0 -0.05" rpy="0 0 0" />
+        <child link="back_left_wheel_link" />
+        <origin xyz="${base_length/4.0} 0.225 0" rpy="0 0 0" />
+        <axis xyz="0 1 0" />
     </joint>
-    <xacro:include filename="mobile_based_gazebo.xacro" />
-
+    <joint name="base_back_right_wheel_joint" type="continuous">
+        <parent link="base_link" />
+        <child link="back_right_wheel_link" />
+        <origin xyz="${base_length/4.0} -0.225 0" rpy="0 0 0" />
+        <axis xyz="0 1 0" />
+    </joint>
 </robot>
