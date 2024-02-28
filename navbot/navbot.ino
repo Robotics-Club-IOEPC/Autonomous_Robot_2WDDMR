@@ -27,13 +27,14 @@ SharpIR mySensor = SharpIR(IRPin, model);
 
 #define LOOPTIME 10
 #define limit_open 51
-#define limit_close 53
+#define limit_close0 53
+#define limit_close1 40
 #define gripper_open 6
-#define gripper_close0 7
-#define gripper_close1 40
+#define gripper_close 7
+// #define gripper_close1 40
 
-Motor right(4,11,9,40,38);
-Motor left(3,10,8,34,32);
+Motor right(4,11,9,20,21);
+Motor left(3,10,8,18,19);
 
 volatile long encoder0Pos = 0;    // encoder 1
 volatile long encoder1Pos = 0;    // encoder 2
@@ -88,10 +89,10 @@ void setup() {
   // pinMode(2, OUTPUT);
   // pinMode(3, OUTPUT);
   pinMode(limit_open,INPUT_PULLUP);
-  pinMode(limit_close,INPUT_PULLUP);
+  pinMode(limit_close0,INPUT_PULLUP);
+  pinMode(limit_close1,INPUT_PULLUP);
   pinMode(gripper_open,OUTPUT);
-  pinMode(gripper_close0,OUTPUT);
-  pinMode(gripper_close1,OUTPUT);
+  pinMode(gripper_close,OUTPUT);
 
   digitalWrite(gripper_open, HIGH);
   digitalWrite(gripper_close, HIGH);
@@ -111,7 +112,7 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(left.en_b), change_left_b, CHANGE);
   attachInterrupt(digitalPinToInterrupt(right.en_a), change_right_a, CHANGE);
   attachInterrupt(digitalPinToInterrupt(right.en_b), change_right_b, CHANGE);
-  delay(20000);
+  // delay(20000);
 }
 
 void loop() {
@@ -214,16 +215,16 @@ void publishSpeed(double time) {
 //  nh.loginfo("Publishing odometry");
   Serial.print(speed_act_left);
   Serial.print(",");
-  Serial.println(speed_act_right);
+  Serial.print(speed_act_right);
   bool gripper_state;
-  if(digitalRead(limit_close_0 || limit_close_1)){
+  if(digitalRead(limit_close0 || limit_close1)){
     gripper_state = true;
   }
   else{
     gripper_state = false;
   }
   Serial.print(",");
-  Serial.println(gripper_state);
+  Serial.print(gripper_state);
   Serial.print(",");
   Serial.println(ir_scan);
   int gas_value = analogRead(sensor);
