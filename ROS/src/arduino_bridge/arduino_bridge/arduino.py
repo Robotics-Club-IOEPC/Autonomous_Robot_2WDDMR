@@ -88,8 +88,8 @@ class OdometryPublisher(Node):
     def callback_cmd_vel(self, data : Twist):
         demandx = data.linear.x
         demandz = data.angular.z
-        self.send_command('X',demandx)
-        self.send_command('Z',demandz)
+        self.send_command('X',np.float32(demandx))
+        self.send_command('Z',np.float32(demandz))
         
     def send_command(self,command, value):
         command_str = f"{command}{value}\n"  # Assuming commands are single characters (e.g., 'L', 'R')
