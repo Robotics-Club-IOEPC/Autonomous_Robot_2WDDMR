@@ -37,6 +37,7 @@ class OdometryPublisher(Node):
         self.arduino = serial.Serial('/dev/ttyACM0',9600)
         self.prev_demandx = 0
         self.prev_demandz = 0
+        self.prev_in_waiting = 0
         # self.odomBroadcaster = TransformBroadcaster(self)
 
 
@@ -64,10 +65,10 @@ class OdometryPublisher(Node):
         with self.command_lock:
             bytes_written = 0
             command_str = f"{command}{value}\n"  # Assuming commands are single characters (e.g., 'L', 'R')
+            print(self.arduino.in_waiting)
+            print(self.arduino.out_waiting)
 
-            if self.arduino.writable:
-                print(self.arduino.in_waiting)
-                print(self.arduino.out_waiting)
+            if self.arduino.in_waiting-self.prev_in_waiting>0:
                 self.arduino.reset_output_buffer()
                 bytes_written = self.arduino.write(command_str.encode())
 
@@ -76,6 +77,9 @@ class OdometryPublisher(Node):
                     print("Command sent successfully")
                 else:
                     print("Error: Failed to send command")
+            else:
+                print("data not sent")
+            self.prev_in_waiting = self.arduino.in_waiting
         
         
     def publish_odometry(self):     #this function is for publishing the state comming from arduino which will run in every 0.010 seconds
