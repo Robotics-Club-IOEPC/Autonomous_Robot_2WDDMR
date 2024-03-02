@@ -114,7 +114,7 @@ class OdometryPublisher(Node):
         gripper = Bool()
         try:
             gripper.data = gripper_state
-        except TypeError:
+        except AssertionError:
             # Handle the exception if gripper_state is not of type bool
             print("Error: gripper_state is not of type bool")
         # gripper.data = gripper_state
@@ -122,7 +122,7 @@ class OdometryPublisher(Node):
         ir_distance = Float32()
         try:
             ir_distance.data = ir_scan
-        except ValueError:
+        except AssertionError:
             # Handle the exception if ir_scan cannot be converted to float
             print("Error: ir_scan cannot be converted to float")
             
@@ -138,7 +138,7 @@ class OdometryPublisher(Node):
         right_wheel_speed.linear.x = v_right
         right_wheel_speed.linear.y = 0.0
         self.pub_right_wheel_speed.publish(right_wheel_speed)
-        print("#")
+        # print("#")
         
         # ICC = [self.x- R * sin(self.theta), self.y + R * cos(self.theta)]
         dt = 0.031
