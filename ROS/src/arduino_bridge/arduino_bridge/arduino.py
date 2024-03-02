@@ -11,31 +11,12 @@ from nav_msgs.msg import Odometry
 from geometry_msgs.msg import Twist , Quaternion
 # from tf2_ros import TransformBroadcaster
 from std_msgs.msg import Bool, Int8, Float32
-
-# global arduino 
-# arduino = serial.Serial('/dev/ttyACM0',9600)
-
-# class Cmd_vel(Node):
-#     def __init__(self):
-#         super().__init__('cmd_vel')
-#         self.get_logger().info('Looking for the Cmd_vel...')
-#         self.cmd_vel = self.create_subscription(Twist,"/cmd_vel",self.callback_cmd_vel,10)
-#         global arduino
-        
-#     def callback_cmd_vel(self, data : Twist):
-#         demandx = data.linear.x
-#         demandz = data.angular.z
-#         self.send_command('X',demandx)
-#         self.send_command('Z',demandz)
-        
-#     def send_command(self,command, value):
-#         command_str = f"{command}{value}\n"  # Assuming commands are single characters (e.g., 'L', 'R')
-#         arduino.write(command_str.encode())   
-        
+import threading
 
 class OdometryPublisher(Node):
     def __init__(self):
         super().__init__('odometry_publisher')
+        self.command_lock = threading.Lock()
         # self.wheel_speed  = self.create_subscription(Vector3Stamped,"/speed",self.publish_odometry, 10)
         self.publisher_ = self.create_publisher(Odometry, '/odom', 10)
         self.cmd_vel = self.create_subscription(Twist,"/cmd_vel",self.callback_cmd_vel,10)
@@ -57,29 +38,6 @@ class OdometryPublisher(Node):
         # self.odomBroadcaster = TransformBroadcaster(self)
 
 
-    # def quaternion_from_euler(self,ai, aj, ak):
-    #     ai /= 2.0
-    #     aj /= 2.0
-    #     ak /= 2.0
-    #     ci = cos(ai)
-    #     cj = cos(aj)
-    #     si = sin(ai)
-    #     sj = sin(aj)
-    #     ck = cos(ak)
-    #     sk = sin(ak)
-    #     cc = ci*ck
-    #     cs = ci*sk
-    #     sc = si*ck
-    #     ss = si*sk
-
-    #     q = np.empty((4, ))
-    #     q[0] = cj*sc - sj*cs
-    #     q[1] = cj*ss + sj*cc
-    #     q[2] = cj*cs - sj*sc
-    #     q[3] = cj*cc + sj*ss
-
-    #     return q
-
     def gripper_command(self,data:Int8):    #sending gripper command to arduino
         if(data.data == 1):
             self.send_command('G',1)
@@ -92,22 +50,25 @@ class OdometryPublisher(Node):
         self.send_command('X',round(demandx, 2))
         self.send_command('Z',round(demandz, 2))
         
+    def send_command(self, command, value):
+        thread = threading.Thread(target=self._send_command_thread, args=(command, value))
+        thread.start()
         
-    def send_command(self,command, value):
-        bytes_written = 0
-        command_str = f"{command}{value}\n"  # Assuming commands are single characters (e.g., 'L', 'R')
+    def _send_command_thread(self, command, value):
+        with self.command_lock:
+            bytes_written = 0
+            command_str = f"{command}{value}\n"  # Assuming commands are single characters (e.g., 'L', 'R')
+
+            if self.arduino.writable:
+                self.arduino.reset_output_buffer()
+                bytes_written = self.arduino.write(command_str.encode())
+
+                print(f'command : {command}  value: {value}')
+                if bytes_written == len(command_str.encode()):
+                    print("Command sent successfully")
+                else:
+                    print("Error: Failed to send command")
         
-        if self.arduino.writable:
-            self.arduino.reset_output_buffer()
-            bytes_written = self.arduino.write(command_str.encode()) 
-            # print("*")
-        # time.sleep(0.1)
-        print(f'command : {command}  value: {value}')
-        if bytes_written == len(command_str.encode()):
-            print("Command sent successfully")
-        else:
-            print("Error: Failed to send command")
-    
         
     def publish_odometry(self):     #this function is for publishing the state comming from arduino which will run in every 0.010 seconds
         v_left = 0.0
@@ -138,6 +99,7 @@ class OdometryPublisher(Node):
                             
                         except ValueError:
                             print("Error: Unable to convert values to float")
+                            return
                     else:
                         print("Error: Empty values in the line")
                 else:
@@ -148,10 +110,7 @@ class OdometryPublisher(Node):
             # file.writerow([distance,degree,time])
         except UnicodeDecodeError:
             print("Error decoding line.")
-        # v_left = data.vector.x
-        # v_right = data.vector.y
-        # v_left = float(v_l)
-        # v_right = float(v_r)
+    
         gripper = Bool()
         try:
             gripper.data = gripper_state
@@ -166,12 +125,11 @@ class OdometryPublisher(Node):
         except ValueError:
             # Handle the exception if ir_scan cannot be converted to float
             print("Error: ir_scan cannot be converted to float")
+            
         # ir_distance.data = ir_scan
         self.pub_ir_scan.publish(ir_distance)
         v_rx = ( v_right + v_left ) /2
-        # v_ry = 0 # we have a non-holonomic constraint (for a holonomic robot, this is non-zero)
         omega = ( v_right - v_left ) / self.wheel_sepration  # d denotes the distance between both wheels (track)
-        # R = (self.wheel_sepration/2)*((v_left+v_right)/(v_right-v_left))
         left_wheel_speed = Twist()
         left_wheel_speed.linear.x = v_left
         left_wheel_speed.linear.y = 0.0
@@ -192,24 +150,12 @@ class OdometryPublisher(Node):
         self.y = self.y + delta_y
         self.theta = self.theta + delta_theta
         
-        
-        # v_wx = v_rx * cos(self.theta) - v_ry * sin(self.theta)
-        # v_wy = v_rx * sin(self.theta) + v_ry * cos(self.theta)
-        # thetadot = omega_r
-        
         quaternion = Quaternion()
         quaternion.x = 0.0
         quaternion.y = 0.0
         quaternion.z = sin( self.theta / 2 )
         quaternion.w = cos( self.theta / 2 )
-        # self.odomBroadcaster.sendTransform(
-        #     (self.x, self.y, 0),
-        #     (quaternion.x, quaternion.y, quaternion.z, quaternion.w),
-        #     self.get_clock().now().to_msg(),
-        #     self.base_frame_id,
-        #     self.odom_frame_id
-        #     )
-            
+                
         odom = Odometry()
         odom.header.stamp = self.get_clock().now().to_msg()
         odom.header.frame_id = self.odom_frame_id
@@ -224,39 +170,6 @@ class OdometryPublisher(Node):
         self.publisher_.publish(odom)
         
         
-        # t = TransformStamped()
-        # # Read message content and assign it to
-        # # corresponding tf variables
-        # t.header.stamp = self.get_clock().now().to_msg()
-        # t.header.frame_id = self.odom_frame_id
-        # t.child_frame_id = self.base_frame_id
-
-        # # Turtle only exists in 2D, thus we get x and y translation
-        # # coordinates from the message and set the z coordinate to 0
-        # t.transform.translation.x = self.x
-        # t.transform.translation.y = self.y
-        # t.transform.translation.z = 0.0
-
-        # # For the same reason, turtle can only rotate around one axis
-        # # and this why we set rotation in x and y to 0 and obtain
-        # # rotation in z axis from the message
-        # q = self.quaternion_from_euler(0, 0, self.theta)
-        # t.transform.rotation.x = q[0]
-        # t.transform.rotation.y = q[1]
-        # t.transform.rotation.z = q[2]
-        # t.transform.rotation.w = q[3]
-        # self.odomBroadcaster.sendTransform(t)
-    
-        # msg = Odometry()
-        # msg.header.stamp = self.get_clock().now().to_msg()
-        # msg.header.frame_id = "odom"
-        # msg.pose.pose.position.x = self.x
-        # msg.pose.pose.position.y = self.y
-        
-        # msg.child_frame_id = "base_link"
-        # msg.twist.twist = Twist(Vector3(v_rx, v_ry, 0), Vector3(0, 0, omega))
-        # self.publisher_.publish(msg)
-
 def main(args=None):
     rclpy.init(args=args)
     node = OdometryPublisher()
