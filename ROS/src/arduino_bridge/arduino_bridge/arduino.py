@@ -35,6 +35,8 @@ class OdometryPublisher(Node):
         self.odom_frame_id = 'odom'
         # global arduino
         self.arduino = serial.Serial('/dev/ttyACM0',9600)
+        self.prev_demandx = 0
+        self.prev_demandz = 0
         # self.odomBroadcaster = TransformBroadcaster(self)
 
 
@@ -47,8 +49,12 @@ class OdometryPublisher(Node):
     def callback_cmd_vel(self, data : Twist):
         demandx = data.linear.x
         demandz = data.angular.z
-        self.send_command('X',round(demandx, 2))
-        self.send_command('Z',round(demandz, 2))
+        if(abs(demandx - self.prev_demandx)>0.06):
+            self.send_command('X',round(demandx, 2))
+        if(abs(demandz - self.prev_demandz)>0.06):
+            self.send_command('Z',round(demandz, 2))
+        self.prev_demandx = demandx
+        self.prev_demandz = demandz
         
     def send_command(self, command, value):
         thread = threading.Thread(target=self._send_command_thread, args=(command, value))
