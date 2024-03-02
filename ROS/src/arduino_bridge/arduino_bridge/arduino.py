@@ -25,7 +25,7 @@ class OdometryPublisher(Node):
         self.pub_ir_scan = self.create_publisher(Float32, '/ir_scan', 10)
         self.pub_left_wheel_speed = self.create_publisher(Twist, '/left_wheel_speed', 10)
         self.pub_right_wheel_speed = self.create_publisher(Twist, '/right_wheel_speed', 10)
-        timer_period = 0.030  # seconds
+        timer_period = 0.010  # seconds
         self.timer = self.create_timer(timer_period, self.publish_odometry)
         self.wheel_sepration = 0.295
         self.theta = 0
@@ -50,9 +50,9 @@ class OdometryPublisher(Node):
     def callback_cmd_vel(self, data : Twist):
         demandx = data.linear.x
         demandz = data.angular.z
-        if(abs(demandx - self.prev_demandx)>0.06):
+        if(abs(demandx - self.prev_demandx)>0.006):
             self.send_command('X',round(demandx, 2))
-        if(abs(demandz - self.prev_demandz)>0.06):
+        if(abs(demandz - self.prev_demandz)>0.006):
             self.send_command('Z',round(demandz, 2))
         self.prev_demandx = demandx
         self.prev_demandz = demandz
@@ -67,19 +67,22 @@ class OdometryPublisher(Node):
             command_str = f"{command}{value}\n"  # Assuming commands are single characters (e.g., 'L', 'R')
             print(self.arduino.in_waiting)
             print(self.arduino.out_waiting)
+            flag = True
+            while flag:
+                if self.arduino.in_waiting-self.prev_in_waiting>0:
+                    self.arduino.reset_output_buffer()
+                    bytes_written = self.arduino.write(command_str.encode())
+                    time.sleep(0.1)
 
-            if self.arduino.in_waiting-self.prev_in_waiting>0:
-                self.arduino.reset_output_buffer()
-                bytes_written = self.arduino.write(command_str.encode())
-
-                print(f'command : {command}  value: {value}')
-                if bytes_written == len(command_str.encode()):
-                    print("Command sent successfully")
+                    print(f'command : {command}  value: {value}')
+                    if bytes_written == len(command_str.encode()):
+                        print("Command sent successfully")
+                        flag = False
+                    else:
+                        print("Error: Failed to send command")
                 else:
-                    print("Error: Failed to send command")
-            else:
-                print("data not sent")
-            self.prev_in_waiting = self.arduino.in_waiting
+                    print("data not sent")
+                self.prev_in_waiting = self.arduino.in_waiting
         
         
     def publish_odometry(self):     #this function is for publishing the state comming from arduino which will run in every 0.010 seconds
@@ -153,7 +156,7 @@ class OdometryPublisher(Node):
         # print("#")
         
         # ICC = [self.x- R * sin(self.theta), self.y + R * cos(self.theta)]
-        dt = 0.031
+        dt = 0.011
         delta_x = v_rx * cos(self.theta) * dt
         delta_y = v_rx * sin(self.theta) * dt
         delta_theta = omega * dt
