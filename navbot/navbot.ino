@@ -4,7 +4,7 @@
 #include "Motor.h"
 // #include <ros.h>
 // #include <geometry_msgs/Twist.h>
-#include<PID_v1.h>
+// #include<PID_v1.h>
 // #include <geometry_msgs/Vector3Stamped.h>
 // #include <ros/time.h>
 #include <SharpIR.h>
@@ -25,7 +25,7 @@ SharpIR mySensor = SharpIR(IRPin, model);
 
 // ros::NodeHandle  nh;
 
-#define LOOPTIME 10
+#define LOOPTIME 30
 #define limit_open 51
 #define limit_close0 53
 #define limit_close1 40
@@ -39,20 +39,22 @@ Motor left(3,10,8,18,19);
 volatile long encoder0Pos = 0;    // encoder 1
 volatile long encoder1Pos = 0;    // encoder 2
 
-double left_kp = 3.8 , left_ki = 0 , left_kd = 0.0;             // modify for optimal performance
-double right_kp = 4 , right_ki = 0 , right_kd = 0.0;
+float left_kp = 5 , left_ki = 0.9 , left_kd = 0.01;             // modify for optimal performance
+float right_kp = 5 , right_ki = 0.9 , right_kd = 0.01;
 
-double right_input = 0, right_output = 0, right_setpoint = 0;
-PID rightPID(&right_input, &right_output, &right_setpoint, right_kp, right_ki, right_kd, DIRECT);  
+float right_output = 0, left_output = 0;
 
-double left_input = 0, left_output = 0, left_setpoint = 0;
-PID leftPID(&left_input, &left_output, &left_setpoint, left_kp, left_ki, left_kd, DIRECT);  
+// float right_input = 0, right_output = 0, right_setpoint = 0;
+// PID rightPID(&right_input, &right_output, &right_setpoint, right_kp, right_ki, right_kd, DIRECT);  
+
+// float left_input = 0, left_output = 0, left_setpoint = 0;
+// PID leftPID(&left_input, &left_output, &left_setpoint, left_kp, left_ki, left_kd, DIRECT);  
 
 float demandx=0;
 float demandz=0;
 
-double demand_speed_left;
-double demand_speed_right;
+float demand_speed_left;
+float demand_speed_right;
 
 unsigned long currentMillis;
 unsigned long prevMillis;
@@ -62,15 +64,25 @@ float encoder1Diff;
 
 float encoder0Error;
 float encoder1Error;
+float encoder0PrevError;
+float encoder1PrevError;
+float left_I_gain_prev;
+float right_I_gain_prev;
+float left_P_gain;
+float right_P_gain;
+float left_I_gain;
+float right_I_gain;
+float left_D_gain;
+float right_D_gain;
 
 float encoder0Prev;
 float encoder1Prev;
 
 
-void cmd_vel_cb( float x, float z){
-  demandx = x;
-  demandz = z;
-}
+// void cmd_vel_cb( float x, float z){
+//   demandx = x;
+//   demandz = z;
+// }
 
 // ros::Subscriber<geometry_msgs::Twist> sub("cmd_vel", cmd_vel_cb );
 // geometry_msgs::Vector3Stamped speed_msg;                                //create a "speed_msg" ROS message
@@ -99,13 +111,13 @@ void setup() {
   
   // digitalWrite(A0, HIGH);
   // digitalWrite(A1, HIGH);
-  rightPID.SetMode(AUTOMATIC);
-  rightPID.SetSampleTime(1);
-  rightPID.SetOutputLimits(-100, 100);
+  // rightPID.SetMode(AUTOMATIC);
+  // rightPID.SetSampleTime(1);
+  // rightPID.SetOutputLimits(-100, 100);
 
-  leftPID.SetMode(AUTOMATIC);
-  leftPID.SetSampleTime(1);
-  leftPID.SetOutputLimits(-100, 100);
+  // leftPID.SetMode(AUTOMATIC);
+  // leftPID.SetSampleTime(1);
+  // leftPID.SetOutputLimits(-100, 100);
   
 //  Serial.println("Basic Encoder Test:");
   attachInterrupt(digitalPinToInterrupt(left.en_a), change_left_a, CHANGE);
@@ -147,6 +159,10 @@ void loop() {
     }
     }
   }
+  if(demandx == 0 && demandz == 0){
+    left_I_gain_prev = 0;
+    right_I_gain_prev = 0;
+  }
   // Serial.print("X: ");
   // Serial.println(demandx);
   // Serial.print("Z: ");
@@ -155,8 +171,8 @@ void loop() {
   if (currentMillis - prevMillis >= LOOPTIME){
     prevMillis = currentMillis;
 
-    demand_speed_left = demandx - (demandz*0.1075);
-    demand_speed_right = demandx + (demandz*0.1075);
+    demand_speed_left = demandx - (demandz*0.1475);
+    demand_speed_right = demandx + (demandz*0.1475);
     // Serial.print("left");
     // Serial.println(demand_speed_left);
     // Serial.print("right");
@@ -170,28 +186,68 @@ void loop() {
     encoder0Diff = encoder0Pos - encoder0Prev; // Get difference between ticks to compute speed
     encoder1Diff = encoder1Pos - encoder1Prev;
     
-    speed_act_left = encoder0Diff/39.65;                    
-    speed_act_right = encoder1Diff/39.65; 
+    speed_act_left = encoder0Diff/82.26;                    
+    speed_act_right = encoder1Diff/82.26; 
   
-    encoder0Error = (demand_speed_left*39.65)-encoder0Diff; // 3965 ticks in 1m = 39.65 ticks in 10ms, due to the 10 millis loop
-    encoder1Error = (demand_speed_right*39.65)-encoder1Diff;
-  
+    encoder0Error = (demand_speed_left*82.26)-encoder0Diff; // 2742 ticks in 1m = 82.26 ticks in 30ms, due to the 30 millis loop
+    encoder1Error = (demand_speed_right*82.26)-encoder1Diff;
+    // Serial.print("left");
+    // Serial.print(encoder0Error);
+    // Serial.print("right");
+    // Serial.println(encoder1Error);
+    
+
+    left_P_gain = left_kp * encoder0Error ;
+    // Serial.println(left_P_gain);
+    right_P_gain = right_kp * encoder1Error ;
+    left_I_gain =  left_ki * (encoder0Error + left_I_gain_prev) * 0.03 ;
+    // Serial.println(left_I_gain);
+    right_I_gain =  right_ki * (encoder1Error + right_I_gain_prev) * 0.03 ;
+    left_D_gain = (left_kd * (encoder0Error - encoder0PrevError)) / 0.03 ;
+    right_D_gain = (right_kd * (encoder1Error - encoder1PrevError)) / 0.03 ;
+
+    left_output = left_P_gain + left_I_gain + left_D_gain ;
+    right_output = right_P_gain + right_I_gain + right_D_gain ;
+
+    if(left_output>255){
+      left_output = 255;
+    }
+    else if(left_output<-255){
+      left_output = -255;
+    }
+
+    if(right_output>255){
+      right_output = 255;
+    }
+    else if(right_output<-255){
+      right_output = -255;
+    }
+
+    // Serial.print(left_output) ;
+    // Serial.print(",");
+    // Serial.println(right_output);
+    
+    encoder0PrevError = encoder0Error;
+    encoder1PrevError = encoder1Error;
     encoder0Prev = encoder0Pos; // Saving values
     encoder1Prev = encoder1Pos;
+    left_I_gain_prev = left_I_gain_prev + encoder0Error;
+    right_I_gain_prev = right_I_gain_prev + encoder1Error;
   
-    left_setpoint = demand_speed_left*39.65;  //Setting required speed as a mul/frac of 1 m/s
-    right_setpoint = demand_speed_right*39.65;
+    // left_setpoint = demand_speed_left*82.26;  //Setting required speed as a mul/frac of 1 m/s
+    // right_setpoint = demand_speed_right*82.26;
+
   
-    left_input = encoder0Diff;  //Input to PID controller is the current difference
-    right_input = encoder1Diff;
+    // left_input = encoder0Diff;  //Input to PID controller is the current difference
+    // right_input = encoder1Diff;
     
-    leftPID.Compute();
+    // leftPID.Compute();
     // Serial.print("left_output: ");
     // Serial.println(left_output);
     left.rotate(left_output);
     // Serial.print("left_output: ");
     // Serial.println(left_output);
-    rightPID.Compute();
+    // rightPID.Compute();
     right.rotate(right_output);
     ir_scan = mySensor.distance();
     // Serial.print("right_output: ");
@@ -201,6 +257,7 @@ void loop() {
 //    Serial.println(encoder1Pos);
   }
   publishSpeed(LOOPTIME);
+  // Serial.println(millis());
   // nh.spinOnce();
 }
 
@@ -216,6 +273,8 @@ void publishSpeed(double time) {
   Serial.print(speed_act_left);
   Serial.print(",");
   Serial.print(speed_act_right);
+  // Serial.print(",");
+  // Serial.println(right_I_gain_prev);
   bool gripper_state;
   if(digitalRead(limit_close0 || limit_close1)){
     gripper_state = true;
@@ -227,6 +286,7 @@ void publishSpeed(double time) {
   Serial.print(gripper_state);
   Serial.print(",");
   Serial.println(ir_scan);
+  // Serial.println(millis());
   int gas_value = analogRead(sensor);
 }
 

@@ -1,6 +1,7 @@
 import rclpy
 # import rospy
 # import tf
+import time
 import serial
 import numpy as np
 from math import sin,cos,pi 
@@ -43,9 +44,9 @@ class OdometryPublisher(Node):
         self.pub_ir_scan = self.create_publisher(Float32, '/ir_scan', 10)
         self.pub_left_wheel_speed = self.create_publisher(Twist, '/left_wheel_speed', 10)
         self.pub_right_wheel_speed = self.create_publisher(Twist, '/right_wheel_speed', 10)
-        timer_period = 0.010  # seconds
+        timer_period = 0.030  # seconds
         self.timer = self.create_timer(timer_period, self.publish_odometry)
-        self.wheel_sepration = 0.35
+        self.wheel_sepration = 0.295
         self.theta = 0
         self.x = 0
         self.y = 0
@@ -88,19 +89,31 @@ class OdometryPublisher(Node):
     def callback_cmd_vel(self, data : Twist):
         demandx = data.linear.x
         demandz = data.angular.z
-        self.send_command('X',round(demandx, 5))
-        self.send_command('Z',round(demandz, 5))
+        self.send_command('X',round(demandx, 2))
+        self.send_command('Z',round(demandz, 2))
+        
         
     def send_command(self,command, value):
+        bytes_written = 0
         command_str = f"{command}{value}\n"  # Assuming commands are single characters (e.g., 'L', 'R')
-        self.arduino.write(command_str.encode()) 
+        
+        if self.arduino.writable:
+            self.arduino.reset_output_buffer()
+            bytes_written = self.arduino.write(command_str.encode()) 
+            # print("*")
+        # time.sleep(0.1)
+        print(f'command : {command}  value: {value}')
+        if bytes_written == len(command_str.encode()):
+            print("Command sent successfully")
+        else:
+            print("Error: Failed to send command")
     
         
     def publish_odometry(self):     #this function is for publishing the state comming from arduino which will run in every 0.010 seconds
         v_left = 0.0
         v_right = 0.0
         gripper_state = bool(1)
-        ir_scan = 0.0
+        ir_scan = float(0.0)
         try:
             line = self.arduino.readline()
             line = line.decode('utf-8')
@@ -122,6 +135,7 @@ class OdometryPublisher(Node):
                             gripper_state = bool(gripper_state)
                             ir_scan = float(ir_scan)
                             # Now v_left_float and v_right_float contain the float values
+                            
                         except ValueError:
                             print("Error: Unable to convert values to float")
                     else:
@@ -139,10 +153,20 @@ class OdometryPublisher(Node):
         # v_left = float(v_l)
         # v_right = float(v_r)
         gripper = Bool()
-        gripper.data = gripper_state
+        try:
+            gripper.data = gripper_state
+        except TypeError:
+            # Handle the exception if gripper_state is not of type bool
+            print("Error: gripper_state is not of type bool")
+        # gripper.data = gripper_state
         self.pub_gripper_state.publish(gripper)   #publishing state of gripper from arduino
         ir_distance = Float32()
-        ir_distance.data = ir_scan
+        try:
+            ir_distance.data = ir_scan
+        except ValueError:
+            # Handle the exception if ir_scan cannot be converted to float
+            print("Error: ir_scan cannot be converted to float")
+        # ir_distance.data = ir_scan
         self.pub_ir_scan.publish(ir_distance)
         v_rx = ( v_right + v_left ) /2
         # v_ry = 0 # we have a non-holonomic constraint (for a holonomic robot, this is non-zero)
@@ -156,10 +180,10 @@ class OdometryPublisher(Node):
         right_wheel_speed.linear.x = v_right
         right_wheel_speed.linear.y = 0.0
         self.pub_right_wheel_speed.publish(right_wheel_speed)
-        
+        print("#")
         
         # ICC = [self.x- R * sin(self.theta), self.y + R * cos(self.theta)]
-        dt = 0.01
+        dt = 0.031
         delta_x = v_rx * cos(self.theta) * dt
         delta_y = v_rx * sin(self.theta) * dt
         delta_theta = omega * dt
@@ -198,6 +222,7 @@ class OdometryPublisher(Node):
         odom.twist.twist.linear.y = 0.0
         odom.twist.twist.angular.z = omega
         self.publisher_.publish(odom)
+        
         
         # t = TransformStamped()
         # # Read message content and assign it to

@@ -16,23 +16,27 @@ Motor::Motor(int puls, int forward, int backward, int en_a, int en_b) {
 }
 
 void Motor::rotate(int value) {
-  if(value>=0){
+  if(value>0){
     //Max Voltage with 16V battery with 12V required
     //(12/16)*255 ~=190
 //    Serial.println("called");
 //    Serial.println(plus);
-    int out = map(value, 0, 100, 0, 255);
+    // int out = map(value, 0, 100, 0, 255);
 
-    analogWrite(puls,out);
-    // Serial.println(puls);
+    analogWrite(puls,value);
+    // Serial.println(out);
     digitalWrite(forward, HIGH);
     digitalWrite(backward, LOW);
-  }else{
+  }else if(value < 0){
     //Max Voltage with 16V battery with 12V required
     //(12/16)*255 ~=190
-    int out = map(value, 0, -100, 0, 255);
-    analogWrite(puls,out);
+    // int out = map(value, 0, -100, 0, 255);
+    analogWrite(puls,abs(value));
     digitalWrite(forward, LOW);
     digitalWrite(backward, HIGH);
+  }
+  else{
+    digitalWrite(forward, LOW);
+    digitalWrite(backward, LOW);
   }
 }
