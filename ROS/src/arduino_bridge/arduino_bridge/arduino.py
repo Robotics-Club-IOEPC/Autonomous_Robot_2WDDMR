@@ -66,6 +66,8 @@ class OdometryPublisher(Node):
             command_str = f"{command}{value}\n"  # Assuming commands are single characters (e.g., 'L', 'R')
 
             if self.arduino.writable:
+                print(self.arduino.in_waiting)
+                print(self.arduino.out_waiting)
                 self.arduino.reset_output_buffer()
                 bytes_written = self.arduino.write(command_str.encode())
 
