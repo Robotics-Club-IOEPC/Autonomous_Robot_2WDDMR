@@ -123,7 +123,7 @@ controller_server:
     # Progress checker parameters
     progress_checker:
       plugin: "nav2_controller::SimpleProgressChecker"
-      required_movement_radius: 0.5
+      required_movement_radius: 0.2
       movement_time_allowance: 10.0
     # Goal checker parameters
     #precise_goal_checker:
@@ -147,7 +147,7 @@ controller_server:
       max_vel_theta: 4.0
       min_speed_xy: 0.0
       max_speed_xy: 0.26
-      min_speed_theta: 1.0
+      min_speed_theta: 2.0
       # Add high threshold velocity for turtlebot 3 issue.
       # https://github.com/ROBOTIS-GIT/turtlebot3_simulations/issues/75
       acc_lim_x: 2.5
@@ -314,8 +314,8 @@ behavior_server:
     transform_tolerance: 0.1
     use_sim_time: true
     simulate_ahead_time: 2.0
-    max_rotational_vel: 1.0
-    min_rotational_vel: 0.4
+    max_rotational_vel: 4.0
+    min_rotational_vel: 1.0
     rotational_acc_lim: 3.2
 
 robot_state_publisher:
@@ -336,7 +336,7 @@ waypoint_follower:
 velocity_smoother:
   ros__parameters:
     use_sim_time: True
-    smoothing_frequency: 20.0
+    smoothing_frequency: 1.0
     scale_velocities: False
     feedback: "OPEN_LOOP"
     max_velocity: [0.26, 0.0, 4.0]
@@ -345,5 +345,5 @@ velocity_smoother:
     max_decel: [-2.5, 0.0, -3.2]
     odom_topic: "odom"
     odom_duration: 0.1
-    deadband_velocity: [0.09, 0.0, 1.0]
+    deadband_velocity: [0.09, 0.0, 2.0]
     velocity_timeout: 1.0
