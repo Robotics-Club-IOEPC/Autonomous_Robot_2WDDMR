@@ -69,20 +69,20 @@ class OdometryPublisher(Node):
             print(self.arduino.out_waiting)
             flag = True
             while flag:
-                if self.arduino.in_waiting-self.prev_in_waiting>0:
-                    self.arduino.reset_output_buffer()
-                    bytes_written = self.arduino.write(command_str.encode())
-                    time.sleep(0.1)
+                # if self.arduino.in_waiting-self.prev_in_waiting>0:
+                self.arduino.reset_output_buffer()
+                bytes_written = self.arduino.write(command_str.encode())
+                time.sleep(0.1)
 
-                    print(f'command : {command}  value: {value}')
-                    if bytes_written == len(command_str.encode()):
-                        print("Command sent successfully")
-                        flag = False
-                    else:
-                        print("Error: Failed to send command")
+                print(f'command : {command}  value: {value}')
+                if bytes_written == len(command_str.encode()):
+                    print("Command sent successfully")
+                    flag = False
                 else:
-                    print("data not sent")
-                self.prev_in_waiting = self.arduino.in_waiting
+                    print("Error: Failed to send command")
+                # else:
+                #     print("data not sent")
+                # self.prev_in_waiting = self.arduino.in_waiting
         
         
     def publish_odometry(self):     #this function is for publishing the state comming from arduino which will run in every 0.010 seconds
