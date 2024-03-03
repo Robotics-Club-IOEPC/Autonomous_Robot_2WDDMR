@@ -5,7 +5,7 @@
     <xacro:property name="base_height" value="0.2" />
     <xacro:property name="lidar_height" value="0.056" />
     <xacro:property name="wheel_length" value="0.03" />
-    <xacro:property name="wheel_to_base_sep" value="0.01"/>
+    <xacro:property name="wheel_to_base_sep" value="0.00"/>
     <xacro:property name="back_to_wheel_dist" value="0.045"/>
     <xacro:property name="wheel_radius" value="0.035" />
     <xacro:property name="mass_box" value="4.5" />
@@ -142,26 +142,26 @@
     <joint name="base_right_wheel_joint" type="continuous">
         <parent link="base_link" />
         <child link="right_wheel_link" />
-        <origin xyz="-${ (base_length / 2.0)-back_to_wheel_dist} -${(base_width/2.0)+wheel_to_base_sep+wheel_length} 0" rpy="0 0 0" />
+        <origin xyz="-${ (base_length / 2.0)-back_to_wheel_dist} -${(base_width/2.0)+wheel_to_base_sep+(wheel_length/2.0)} 0" rpy="0 0 0" />
         <axis xyz="0 1 0" />
     </joint>
 
     <joint name="base_left_wheel_joint" type="continuous">
         <parent link="base_link" />
         <child link="left_wheel_link" />
-        <origin xyz="-${ (base_length / 2.0)-back_to_wheel_dist} ${(base_width/2.0)+wheel_to_base_sep+wheel_length} 0" rpy="0 0 0" />
+        <origin xyz="-${ (base_length / 2.0)-back_to_wheel_dist} ${(base_width/2.0)+wheel_to_base_sep+(wheel_length/2.0)} 0" rpy="0 0 0" />
         <axis xyz="0 1 0" />
     </joint>
     <joint name="base_back_left_wheel_joint" type="continuous">
         <parent link="base_link" />
         <child link="back_left_wheel_link" />
-        <origin xyz="${ (base_length / 2.0)-back_to_wheel_dist} ${(base_width/2.0)+wheel_to_base_sep+wheel_length} 0" rpy="0 0 0" />
+        <origin xyz="${ (base_length / 2.0)-back_to_wheel_dist} ${(base_width/2.0)+wheel_to_base_sep+(wheel_length/2.0)} 0" rpy="0 0 0" />
         <axis xyz="0 1 0" />
     </joint>
     <joint name="base_back_right_wheel_joint" type="continuous">
         <parent link="base_link" />
         <child link="back_right_wheel_link" />
-        <origin xyz="${ (base_length / 2.0)-back_to_wheel_dist} -${(base_width/2.0)+wheel_to_base_sep+wheel_length} 0" rpy="0 0 0" />
+        <origin xyz="${ (base_length / 2.0)-back_to_wheel_dist} -${(base_width/2.0)+wheel_to_base_sep+(wheel_length/2.0)} 0" rpy="0 0 0" />
         <axis xyz="0 1 0" />
     </joint>
 </robot>
