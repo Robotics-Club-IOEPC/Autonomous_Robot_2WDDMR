@@ -24,7 +24,7 @@ SharpIR mySensor = SharpIR(IRPin, model);
 #define gripper_close 7
 #define buzzer 42
 
-Motor right(4,11,9,20,21);
+Motor right(4,11,9,20,21);  //motor(pwm_pulse_pin(for motor driver),forward_pin, backward_pin, encoder_channel_B)
 Motor left(3,10,8,18,19);
 
 volatile long encoder0Pos = 0;    // encoder 1
@@ -34,12 +34,6 @@ float left_kp = 5 , left_ki = 0.9 , left_kd = 0.01;             // modify for op
 float right_kp = 5 , right_ki = 0.9 , right_kd = 0.01;
 
 float right_output = 0, left_output = 0;
-
-// float right_input = 0, right_output = 0, right_setpoint = 0;
-// PID rightPID(&right_input, &right_output, &right_setpoint, right_kp, right_ki, right_kd, DIRECT);  
-
-// float left_input = 0, left_output = 0, left_setpoint = 0;
-// PID leftPID(&left_input, &left_output, &left_setpoint, left_kp, left_ki, left_kd, DIRECT);  
 
 float demandx=0;
 float demandz=0;
@@ -69,28 +63,11 @@ float right_D_gain;
 float encoder0Prev;
 float encoder1Prev;
 
-
-// void cmd_vel_cb( float x, float z){
-//   demandx = x;
-//   demandz = z;
-// }
-
-// ros::Subscriber<geometry_msgs::Twist> sub("cmd_vel", cmd_vel_cb );
-// geometry_msgs::Vector3Stamped speed_msg;                                //create a "speed_msg" ROS message
-// ros::Publisher speed_pub("speed", &speed_msg);                          //create a publisher to ROS topic "speed" using the "speed_msg" type
-
 double speed_act_left = 0;                    //Actual speed for left wheel in m/s
-double speed_act_right = 0;                    //Command speed for left wheel in m/s 
+double speed_act_right = 0;                    //Actual speed for right wheel in m/s
 
 void setup() {
-  // nh.initNode();
-  // nh.subscribe(sub);
-  // nh.advertise(speed_pub);                  //prepare to publish speed in ROS topic
  Serial.begin(9600);
-  // pinMode(A0, OUTPUT);
-  // pinMode(A1, OUTPUT);
-  // pinMode(2, OUTPUT);
-  // pinMode(3, OUTPUT);
   pinMode(limit_open,INPUT_PULLUP);
   pinMode(limit_close0,INPUT_PULLUP);
   pinMode(limit_close1,INPUT_PULLUP);
@@ -102,15 +79,7 @@ void setup() {
   digitalWrite(gripper_close, HIGH);
   digitalWrite(buzzer, HIGH);
   
-  // digitalWrite(A0, HIGH);
-  // digitalWrite(A1, HIGH);
-  // rightPID.SetMode(AUTOMATIC);
-  // rightPID.SetSampleTime(1);
-  // rightPID.SetOutputLimits(-100, 100);
 
-  // leftPID.SetMode(AUTOMATIC);
-  // leftPID.SetSampleTime(1);
-  // leftPID.SetOutputLimits(-100, 100);
   
 //  Serial.println("Basic Encoder Test:");
   attachInterrupt(digitalPinToInterrupt(left.en_a), change_left_a, CHANGE);
@@ -121,39 +90,6 @@ void setup() {
 }
 
 void loop() {
-  // if (Serial.available() > 0) {
-  //   // Read the incoming byte
-  //   char command = Serial.read();
-  //   Serial.println(">");
-    
-
-  //   // Check the command and adjust motor speeds accordingly
-  //   if (command == 'X') {
-  //     demandx =  Serial.parseFloat();  // Set left motor speed using PWM
-  //   } else if (command == 'Z') {
-  //     demandz =  Serial.parseFloat();   // Set right motor speed using PWM
-  //     // Serial.println(demandz);
-  //   }else if (command == 'G') {
-  //     int Gripper =  Serial.parseInt();   // Set right motor speed using PWM
-  //     // Serial.println(demandz);
-  //     if(Gripper == '1'){
-  //     while(digitalRead(limit_open)){
-  //       digitalWrite(gripper_open,LOW);
-  //       digitalWrite(gripper_close,HIGH);
-  //     }
-  //     digitalWrite(gripper_open,HIGH);
-  //     digitalWrite(gripper_close,HIGH);
-  //   }
-  //   if(Gripper == '0'){
-  //     while(digitalRead(limit_close0) && digitalRead(limit_close1)){
-  //       digitalWrite(gripper_open,HIGH);
-  //       digitalWrite(gripper_close,LOW);
-  //     }
-  //     digitalWrite(gripper_open,HIGH);
-  //     digitalWrite(gripper_close,HIGH);
-  //   }
-  //   }
-  // }
   if(demandx == 0 && demandz == 0){
     left_I_gain_prev = 0;
     right_I_gain_prev = 0;
@@ -228,21 +164,9 @@ void loop() {
     encoder1Prev = encoder1Pos;
     left_I_gain_prev = left_I_gain_prev + encoder0Error;
     right_I_gain_prev = right_I_gain_prev + encoder1Error;
-  
-    // left_setpoint = demand_speed_left*82.26;  //Setting required speed as a mul/frac of 1 m/s
-    // right_setpoint = demand_speed_right*82.26;
-
-  
-    // left_input = encoder0Diff;  //Input to PID controller is the current difference
-    // right_input = encoder1Diff;
-    
-    // leftPID.Compute();
-    // Serial.print("left_output: ");
-    // Serial.println(left_output);
     left.rotate(left_output);
     // Serial.print("left_output: ");
     // Serial.println(left_output);
-    // rightPID.Compute();
     right.rotate(right_output);
     ir_scan = mySensor.distance();
     // Serial.print("right_output: ");
@@ -252,8 +176,7 @@ void loop() {
 //    Serial.println(encoder1Pos);
   }
   publishSpeed(LOOPTIME);
-  // Serial.println(millis());
-  // nh.spinOnce();
+
 }
 void serialEvent(){
   if (Serial.available() > 0) {
@@ -293,12 +216,6 @@ void serialEvent(){
 
 //Publish function for odometry, uses a vector type message to send the data (message type is not meant for that but that's easier than creating a specific message type)
 void publishSpeed(double time) {
-  // speed_msg.header.stamp = nh.now();      //timestamp for odometry data
-  // speed_msg.vector.x = speed_act_left;    //left wheel speed (in m/s)
-  // speed_msg.vector.y = speed_act_right;   //right wheel speed (in m/s)
-  // speed_msg.vector.z = time/1000;         //looptime, should be the same as specified in LOOPTIME (in s)
-  // speed_pub.publish(&speed_msg);
-//  nh.loginfo("Publishing odometry");
   Serial.print(speed_act_left);
   Serial.print(",");
   Serial.print(speed_act_right);
