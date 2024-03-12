@@ -50,12 +50,12 @@ class OdometryPublisher(Node):
     def callback_cmd_vel(self, data : Twist):
         demandx = data.linear.x
         demandz = data.angular.z
-        if(abs(demandx - self.prev_demandx)>0.006):
+        if(abs(demandx - self.prev_demandx)>0.04 and demandx != self.prev_demandx):
             self.send_command('X',round(demandx, 2))
-        if(abs(demandz - self.prev_demandz)>0.006):
+            self.prev_demandx = demandx
+        if(abs(demandz - self.prev_demandz)>0.1 and demandz != self.prev_demandz ):
             self.send_command('Z',round(demandz, 2))
-        self.prev_demandx = demandx
-        self.prev_demandz = demandz
+            self.prev_demandz = demandz
         
     def send_command(self, command, value):
         thread = threading.Thread(target=self._send_command_thread, args=(command, value))
@@ -69,7 +69,7 @@ class OdometryPublisher(Node):
             print(self.arduino.out_waiting)
             flag = True
             while flag:
-                # if self.arduino.in_waiting-self.prev_in_waiting>0:
+                # if self.arduino.in_waiting-self.prev_in_waiting>0 or self.arduino.in_waiting == 0:
                 self.arduino.reset_output_buffer()
                 bytes_written = self.arduino.write(command_str.encode())
                 time.sleep(0.1)
