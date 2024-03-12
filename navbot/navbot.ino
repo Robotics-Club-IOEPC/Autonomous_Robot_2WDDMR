@@ -1,12 +1,5 @@
-//AGV Machine - Vinay Lanka
-
-//Import Motor - Cytron SPG30E-30K
+//Robotics Club, IOE Purwanchal Campus
 #include "Motor.h"
-// #include <ros.h>
-// #include <geometry_msgs/Twist.h>
-// #include<PID_v1.h>
-// #include <geometry_msgs/Vector3Stamped.h>
-// #include <ros/time.h>
 #include <SharpIR.h>
 #define sensor A0
 // Define model and input pin:
@@ -23,9 +16,7 @@ GP2YA41SK0F --> 430
 // Create a new instance of the SharpIR class:
 SharpIR mySensor = SharpIR(IRPin, model);
 
-// ros::NodeHandle  nh;
-
-#define LOOPTIME 30
+#define LOOPTIME 30   //define loop time according to your code 
 #define limit_open 51
 #define limit_close0 53
 #define limit_close1 40
