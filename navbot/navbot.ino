@@ -31,7 +31,7 @@ SharpIR mySensor = SharpIR(IRPin, model);
 #define limit_close1 40
 #define gripper_open 6
 #define gripper_close 7
-// #define gripper_close1 40
+#define buzzer 42
 
 Motor right(4,11,9,20,21);
 Motor left(3,10,8,18,19);
@@ -105,9 +105,11 @@ void setup() {
   pinMode(limit_close1,INPUT_PULLUP);
   pinMode(gripper_open,OUTPUT);
   pinMode(gripper_close,OUTPUT);
+  pinMode(buzzer,OUTPUT);
 
   digitalWrite(gripper_open, HIGH);
   digitalWrite(gripper_close, HIGH);
+  digitalWrite(buzzer, HIGH);
   
   // digitalWrite(A0, HIGH);
   // digitalWrite(A1, HIGH);
@@ -128,37 +130,39 @@ void setup() {
 }
 
 void loop() {
-  if (Serial.available() > 0) {
-    // Read the incoming byte
-    char command = Serial.read();
+  // if (Serial.available() > 0) {
+  //   // Read the incoming byte
+  //   char command = Serial.read();
+  //   Serial.println(">");
+    
 
-    // Check the command and adjust motor speeds accordingly
-    if (command == 'X') {
-      demandx =  Serial.parseFloat();  // Set left motor speed using PWM
-    } else if (command == 'Z') {
-      demandz =  Serial.parseFloat();   // Set right motor speed using PWM
-      // Serial.println(demandz);
-    }else if (command == 'G') {
-      int Gripper =  Serial.parseInt();   // Set right motor speed using PWM
-      // Serial.println(demandz);
-      if(Gripper == '1'){
-      while(digitalRead(limit_open)){
-        digitalWrite(gripper_open,LOW);
-        digitalWrite(gripper_close,HIGH);
-      }
-      digitalWrite(gripper_open,HIGH);
-      digitalWrite(gripper_close,HIGH);
-    }
-    if(Gripper == '0'){
-      while(digitalRead(limit_close0) && digitalRead(limit_close1)){
-        digitalWrite(gripper_open,HIGH);
-        digitalWrite(gripper_close,LOW);
-      }
-      digitalWrite(gripper_open,HIGH);
-      digitalWrite(gripper_close,HIGH);
-    }
-    }
-  }
+  //   // Check the command and adjust motor speeds accordingly
+  //   if (command == 'X') {
+  //     demandx =  Serial.parseFloat();  // Set left motor speed using PWM
+  //   } else if (command == 'Z') {
+  //     demandz =  Serial.parseFloat();   // Set right motor speed using PWM
+  //     // Serial.println(demandz);
+  //   }else if (command == 'G') {
+  //     int Gripper =  Serial.parseInt();   // Set right motor speed using PWM
+  //     // Serial.println(demandz);
+  //     if(Gripper == '1'){
+  //     while(digitalRead(limit_open)){
+  //       digitalWrite(gripper_open,LOW);
+  //       digitalWrite(gripper_close,HIGH);
+  //     }
+  //     digitalWrite(gripper_open,HIGH);
+  //     digitalWrite(gripper_close,HIGH);
+  //   }
+  //   if(Gripper == '0'){
+  //     while(digitalRead(limit_close0) && digitalRead(limit_close1)){
+  //       digitalWrite(gripper_open,HIGH);
+  //       digitalWrite(gripper_close,LOW);
+  //     }
+  //     digitalWrite(gripper_open,HIGH);
+  //     digitalWrite(gripper_close,HIGH);
+  //   }
+  //   }
+  // }
   if(demandx == 0 && demandz == 0){
     left_I_gain_prev = 0;
     right_I_gain_prev = 0;
@@ -260,7 +264,41 @@ void loop() {
   // Serial.println(millis());
   // nh.spinOnce();
 }
+void serialEvent(){
+  if (Serial.available() > 0) {
+    // Read the incoming byte
+    char command = Serial.read();
+    // Serial.println(">");
+    
 
+    // Check the command and adjust motor speeds accordingly
+    if (command == 'X') {
+      demandx =  Serial.parseFloat();  // Set left motor speed using PWM
+    } else if (command == 'Z') {
+      demandz =  Serial.parseFloat();   // Set right motor speed using PWM
+      // Serial.println(demandz);
+    }else if (command == 'G') {
+      int Gripper =  Serial.parseInt();   // Set right motor speed using PWM
+      // Serial.println(demandz);
+      if(Gripper == '1'){
+      while(digitalRead(limit_open)){
+        digitalWrite(gripper_open,LOW);
+        digitalWrite(gripper_close,HIGH);
+      }
+      digitalWrite(gripper_open,HIGH);
+      digitalWrite(gripper_close,HIGH);
+    }
+    if(Gripper == '0'){
+      while(digitalRead(limit_close0) && digitalRead(limit_close1)){
+        digitalWrite(gripper_open,HIGH);
+        digitalWrite(gripper_close,LOW);
+      }
+      digitalWrite(gripper_open,HIGH);
+      digitalWrite(gripper_close,HIGH);
+    }
+    }
+  }
+}
 
 //Publish function for odometry, uses a vector type message to send the data (message type is not meant for that but that's easier than creating a specific message type)
 void publishSpeed(double time) {
@@ -286,8 +324,15 @@ void publishSpeed(double time) {
   Serial.print(gripper_state);
   Serial.print(",");
   Serial.println(ir_scan);
+  Serial.flush();
   // Serial.println(millis());
   int gas_value = analogRead(sensor);
+  if(gas_value > 250){
+    digitalWrite(buzzer, LOW);
+  }
+  else{
+    digitalWrite(buzzer, HIGH);
+  }
 }
 
 
